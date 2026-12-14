@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBA Finance | MBA Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>MBA Portal</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <div class="dropdown">
+                    <a href="#">Departments <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="finance.html">MBA Finance</a>
+                        <a href="project-management.html">MBA Project Management</a>
+                        <a href="hrm.html">MBA HRM</a>
+                        <a href="procurement.html">MBA Procurement & SC</a>
+                        <a href="accounting.html">MBA Accounting</a>
+                        <a href="marketing.html">MBA Marketing</a>
+                    </div>
+                </div>
+                <a href="index.html#news">News</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="dept-header">
+        <div class="container">
+            <h1><i class="fas fa-chart-line"></i> MBA Finance</h1>
+            <p>Course modules, timetable, lecturers and learning materials</p>
+        </div>
+    </section>
+
+    <section class="dept-content">
+        <div class="container">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="openTab('modules')">Course Modules</button>
+                <button class="tab-btn" onclick="openTab('timetable')">Timetable & Calendar</button>
+                <button class="tab-btn" onclick="openTab('lecturers')">Lecturers</button>
+                <button class="tab-btn" onclick="openTab('materials')">Course Materials (PDF)</button>
+                <button class="tab-btn" onclick="openTab('links')">Quick Links</button>
+            </div>
+
+            <div id="modules" class="tab-content active">
+                <h2>Course Modules</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Module Name</th>
+                            <th>Credits</th>
+                            <th>Lecturer</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>FIN601</td>
+                            <td>Corporate Finance</td>
+                            <td>15</td>
+                            <td>Dr. Example Name</td>
+                        </tr>
+                        <tr>
+                            <td>FIN602</td>
+                            <td>Investment Analysis</td>
+                            <td>15</td>
+                            <td>Prof. Example Name</td>
+                        </tr>
+                        <tr>
+                            <td>FIN603</td>
+                            <td>Financial Markets</td>
+                            <td>10</td>
+                            <td>Dr. Example Name</td>
+                        </tr>
+                        <tr>
+                            <td>FIN604</td>
+                            <td>Risk Management</td>
+                            <td>10</td>
+                            <td>Dr. Example Name</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="timetable" class="tab-content">
+                <h2>Timetable & Academic Calendar</h2>
+                <p>You can embed a Google Calendar here or upload a PDF timetable.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Time</th>
+                            <th>Module</th>
+                            <th>Room</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Monday</td>
+                            <td>08:00 - 11:00</td>
+                            <td>Corporate Finance</td>
+                            <td>Room A12</td>
+                        </tr>
+                        <tr>
+                            <td>Wednesday</td>
+                            <td>14:00 - 17:00</td>
+                            <td>Investment Analysis</td>
+                            <td>Room B05</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <br>
+                <a href="#" class="btn">Download Full Timetable (PDF)</a>
+            </div>
+
+            <div id="lecturers" class="tab-content">
+                <h2>Lecturers</h2>
+                <div class="lecturer-card">
+                    <div class="lecturer-img"></div>
+                    <div>
+                        <h4>Dr. Example Name</h4>
+                        <p>Corporate Finance & Risk Management</p>
+                        <p><i class="fas fa-envelope"></i> example@ulk.ac.rw</p>
+                    </div>
+                </div>
+                <div class="lecturer-card">
+                    <div class="lecturer-img"></div>
+                    <div>
+                        <h4>Prof. Example Name</h4>
+                        <p>Investment Analysis</p>
+                        <p><i class="fas fa-envelope"></i> example2@ulk.ac.rw</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="materials" class="tab-content">
+                <h2>Course Materials (PDF)</h2>
+                <div class="pdf-list">
+                    <a href="#"><i class="fas fa-file-pdf"></i> Corporate Finance - Lecture Notes Week 1-4</a>
+                    <a href="#"><i class="fas fa-file-pdf"></i> Investment Analysis - Slides</a>
+                    <a href="#"><i class="fas fa-file-pdf"></i> Risk Management Handbook</a>
+                    <a href="#"><i class="fas fa-file-pdf"></i> Past Exam Papers 2025</a>
+                </div>
+                <p style="margin-top:20px; color:#666;">Note: Replace the # with real Google Drive or Dropbox links after uploading your PDFs.</p>
+            </div>
+
+            <div id="links" class="tab-content">
+                <h2>Useful Links</h2>
+                <div class="pdf-list">
+                    <a href="#"><i class="fas fa-link"></i> Department Notice Board</a>
+                    <a href="#"><i class="fas fa-link"></i> Assignment Submission Portal</a>
+                    <a href="#"><i class="fas fa-link"></i> Research Resources</a>
+                    <a href="#"><i class="fas fa-link"></i> Industry Partners</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="copyright">
+                © 2026 MBA Specialisations Portal. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function openTab(tabName) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(c => c.classList.remove('active'));
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(b => b.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
