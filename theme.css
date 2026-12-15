@@ -1,0 +1,83 @@
+/* ==========================================================
+   theme.css  -  change colors here, no other file needed
+   ========================================================== */
+:root {
+  --dark-1: #0b3d2e;   /* header, hero and footer dark color */
+  --dark-2: #14664c;   /* lighter shade used in the moving gradient */
+  --dark-3: #0b2545;   /* third gradient color */
+  --accent: #ff9f1c;   /* buttons, active link, icons, clock time */
+  --accent-rgb: 255, 159, 28; /* same as accent, as R, G, B (for glow) */
+}
+
+/* ---------- Header ---------- */
+.header { background: var(--dark-1) !important; }
+
+.nav a.active,
+.nav a:hover,
+.dropdown a:hover { color: var(--accent) !important; }
+
+/* ---------- Hero with moving gradient ---------- */
+.hero {
+  background: linear-gradient(-45deg, var(--dark-1), var(--dark-2), var(--dark-3), var(--dark-1)) !important;
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+}
+@keyframes gradientMove {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---------- Text animation ---------- */
+.hero h1 { animation: fadeUp 1s ease both; }
+.hero p  { animation: fadeUp 1s ease .3s both; }
+.hero .btn { animation: fadeUp 1s ease .6s both, pulse 2s 1.6s infinite; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Buttons ---------- */
+.btn { background: var(--accent) !important; color: #111 !important; }
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), .6); }
+  70%  { box-shadow: 0 0 0 18px rgba(var(--accent-rgb), 0); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0); }
+}
+
+/* ---------- Icons ---------- */
+.logo i, .icon-card i, .dept-card i { color: var(--accent) !important; }
+
+/* ---------- Card hover animation ---------- */
+.icon-card, .dept-card, .news-card { transition: transform .3s, box-shadow .3s; }
+.icon-card:hover, .dept-card:hover, .news-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, .2);
+}
+
+/* ---------- Footer ---------- */
+.footer { background: var(--dark-1) !important; }
+
+/* ---------- Clock ---------- */
+#clock {
+  color: #fff;
+  text-align: center;
+  line-height: 1.3;
+  padding: 6px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+#clock .time {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 1px;
+}
+
+/* Hide the date on small screens so the header does not get crowded */
+@media (max-width: 900px) {
+  #clock #clock-date { display: none; }
+}
