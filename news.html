@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News & Gallery | MBA Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+.ns-bar{background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 15px rgba(0,0,0,.06);margin-bottom:20px}
+.ns-bar input{width:100%;padding:12px 16px;border:1px solid #d5dde8;border-radius:30px;font-size:1rem}
+.ns-jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ns-empty{display:none;text-align:center;color:#777;padding:20px}
+</style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>MBA Portal</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <div class="dropdown">
+                    <a href="#">Departments <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="finance.html">MBA Finance</a>
+                        <a href="project-management.html">MBA Project Management</a>
+                        <a href="hrm.html">MBA HRM</a>
+                        <a href="procurement.html">MBA Procurement & SC</a>
+                        <a href="accounting.html">MBA Accounting</a>
+                        <a href="marketing.html">MBA Marketing</a>
+                    </div>
+                </div>
+                <a href="index.html#news">News</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="dept-header">
+        <div class="container">
+            <h1><i class="fas fa-newspaper"></i> News &amp; Gallery</h1>
+            <p>Business, markets, supply chain, economics and Rwanda news sources</p>
+        </div>
+    </section>
+
+    <section class="dept-content">
+        <div class="container">
+            <div class="ns-bar">
+                <input id="nsSearch" type="search" placeholder="Search news sources (e.g. RBA, supply chain, space, tax)...">
+                <div class="ns-jump">
+                <a class="tab-btn" href="#business" style="text-decoration:none;">Business news websites</a>
+                <a class="tab-btn" href="#capital" style="text-decoration:none;">Capital markets</a>
+                <a class="tab-btn" href="#project" style="text-decoration:none;">Project management</a>
+                <a class="tab-btn" href="#supply" style="text-decoration:none;">Supply chain &amp; procurement</a>
+                <a class="tab-btn" href="#space" style="text-decoration:none;">Space business</a>
+                <a class="tab-btn" href="#economics" style="text-decoration:none;">Economics</a>
+                <a class="tab-btn" href="#rdb" style="text-decoration:none;">Rwanda Development Board (RDB)</a>
+                <a class="tab-btn" href="#ministries" style="text-decoration:none;">Rwandan ministries</a>
+                <a class="tab-btn" href="#affiliates" style="text-decoration:none;">Affiliated agencies &amp; regulators</a>
+                <a class="tab-btn" href="#media" style="text-decoration:none;">Rwandan news &amp; public media (including RBA)</a>
+                </div>
+            </div>
+
+            <div class="tab-content active ns-cat" id="business" style="margin-top:25px;scroll-margin-top:90px;">
+                <h2><i class="fas fa-newspaper" style="color:#d4af37;"></i> Business news websites</h2>
+                <p style="color:#666;margin-bottom:12px;">Global and regional business news</p>
+                <div class="pdf-list">
+                    <a href="https://www.reuters.com/business/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-newspaper"></i> <span><strong>Reuters – Business</strong><br><small style="color:#666;font-weight:400;">Global business and finance news.</small></span></a>
+                    <a href="https://www.bloomberg.com/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-newspaper"></i> <span><strong>Bloomberg</strong><br><small style="color:#666;font-weight:400;">Markets, companies and economy news.</small></span></a>
+                    <a href="https://www.ft.com/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-newspaper"></i> <span><strong>Financial Times</strong><br><small style="color:#666;font-weight:400;">International business and financial news.</small></span></a>
+                    <a href="https://www.cnbc.com/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-newspaper"></i> <span><strong>CNBC</strong><br><small style="color:#666;font-weight:400;">Business news, markets and investing.</small></span></a>
+                    <a href="https://hbr.org/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-newspaper"></i> <span><strong>Harvard Business Review</strong><br><small style="color:#666;font-weight:400;">Management ideas and case studies.</small></span></a>
+                    <a href="https://www.forbes.com/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-newspaper"></i> <span><strong>Forbes</strong><br><small style="color:#666;font-weight:400;">Business, entrepreneurship and leadership.</small></span></a>
+                    <a href="https://african.business/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-newspaper"></i> <span><strong>African Business</strong><br><small style="color:#666;font-weight:400;">Business and economy news from across Africa.</small></span></a>
+                    <a href="https://www.theeastafrican.co.ke/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-newspaper"></i> <span><strong>The EastAfrican</strong><br><small style="color:#666;font-weight:400;">Business and politics in East Africa.</small></span></a>
+                    <a href="https://rwandatoday.africa/rwanda" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-newspaper"></i> <span><strong>Rwanda Today</strong><br><small style="color:#666;font-weight:400;">Business, economy and news from Rwanda.</small></span></a>
+                </div>
+            </div>
+
+            <div class="tab-content active ns-cat" id="capital" style="margin-top:25px;scroll-margin-top:90px;">
+                <h2><i class="fas fa-chart-line" style="color:#d4af37;"></i> Capital markets</h2>
+                <p style="color:#666;margin-bottom:12px;">Stock exchanges, regulators and market news</p>
+                <div class="pdf-list">
+                    <a href="https://rse.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-chart-line"></i> <span><strong>Rwanda Stock Exchange (RSE)</strong><br><small style="color:#666;font-weight:400;">Daily prices, listed companies, market reports and bonds.</small></span></a>
+                    <a href="https://www.cma.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-chart-line"></i> <span><strong>Capital Market Authority (CMA) Rwanda</strong><br><small style="color:#666;font-weight:400;">Capital market regulation, press centre and publications.</small></span></a>
+                    <a href="https://african-markets.com/en" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-chart-line"></i> <span><strong>African Markets</strong><br><small style="color:#666;font-weight:400;">African stock markets data and news.</small></span></a>
+                    <a href="https://www.nse.co.ke/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-chart-line"></i> <span><strong>Nairobi Securities Exchange</strong><br><small style="color:#666;font-weight:400;">Regional stock exchange in East Africa.</small></span></a>
+                    <a href="https://www.reuters.com/markets/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-chart-line"></i> <span><strong>Reuters – Markets</strong><br><small style="color:#666;font-weight:400;">Global markets, currencies and commodities.</small></span></a>
+                    <a href="https://www.bloomberg.com/markets" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-chart-line"></i> <span><strong>Bloomberg – Markets</strong><br><small style="color:#666;font-weight:400;">Live market data and analysis.</small></span></a>
+                </div>
+            </div>
+
+            <div class="tab-content active ns-cat" id="project" style="margin-top:25px;scroll-margin-top:90px;">
+                <h2><i class="fas fa-tasks" style="color:#d4af37;"></i> Project management</h2>
+                <p style="color:#666;margin-bottom:12px;">Professional bodies and project news</p>
+                <div class="pdf-list">
+                    <a href="https://www.pmi.org/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-tasks"></i> <span><strong>Project Management Institute (PMI)</strong><br><small style="color:#666;font-weight:400;">Global project management standards and certifications.</small></span></a>
+                    <a href="https://www.projectmanagement.com/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-tasks"></i> <span><strong>ProjectManagement.com</strong><br><small style="color:#666;font-weight:400;">Articles, templates and community.</small></span></a>
+                    <a href="https://www.apm.org.uk/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-tasks"></i> <span><strong>Association for Project Management (APM)</strong><br><small style="color:#666;font-weight:400;">Resources and professional development.</small></span></a>
+                    <a href="https://pmworldjournal.com/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-tasks"></i> <span><strong>PM World Journal</strong><br><small style="color:#666;font-weight:400;">Papers and articles on project management.</small></span></a>
+                </div>
+            </div>
+
+            <div class="tab-content active ns-cat" id="supply" style="margin-top:25px;scroll-margin-top:90px;">
+                <h2><i class="fas fa-truck" style="color:#d4af37;"></i> Supply chain &amp; procurement</h2>
+                <p style="color:#666;margin-bottom:12px;">Logistics, procurement and supply chain news</p>
+                <div class="pdf-list">
+                    <a href="https://www.supplychaindive.com/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-truck"></i> <span><strong>Supply Chain Dive</strong><br><small style="color:#666;font-weight:400;">Daily supply chain and logistics news.</small></span></a>
+                    <a href="https://www.scmr.com/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-truck"></i> <span><strong>Supply Chain Management Review</strong><br><small style="color:#666;font-weight:400;">Supply chain strategy and research.</small></span></a>
+                    <a href="https://www.ascm.org/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-truck"></i> <span><strong>ASCM</strong><br><small style="color:#666;font-weight:400;">Association for Supply Chain Management.</small></span></a>
+                    <a href="https://www.cips.org/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-truck"></i> <span><strong>CIPS</strong><br><small style="color:#666;font-weight:400;">Chartered Institute of Procurement &amp; Supply.</small></span></a>
+                    <a href="https://www.rppa.gov.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-truck"></i> <span><strong>Rwanda Public Procurement Authority (RPPA)</strong><br><small style="color:#666;font-weight:400;">Public procurement rules and tenders in Rwanda.</small></span></a>
+                    <a href="https://procurement.worldbank.org/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-truck"></i> <span><strong>World Bank Procurement</strong><br><small style="color:#666;font-weight:400;">Procurement policies and guidance.</small></span></a>
+                </div>
+            </div>
+
+            <div class="tab-content active ns-cat" id="space" style="margin-top:25px;scroll-margin-top:90px;">
+                <h2><i class="fas fa-rocket" style="color:#d4af37;"></i> Space business</h2>
+                <p style="color:#666;margin-bottom:12px;">Space industry and the Rwanda Space Agency</p>
+                <div class="pdf-list">
+                    <a href="https://spacenews.com/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-rocket"></i> <span><strong>SpaceNews</strong><br><small style="color:#666;font-weight:400;">Space industry and business news.</small></span></a>
+                    <a href="https://spaceinafrica.com/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-rocket"></i> <span><strong>Space in Africa</strong><br><small style="color:#666;font-weight:400;">African space industry news and data.</small></span></a>
+                    <a href="https://spacewatchafrica.com/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-rocket"></i> <span><strong>Space Watch Africa</strong><br><small style="color:#666;font-weight:400;">News on Africa's space economy.</small></span></a>
+                    <a href="https://space.gov.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-rocket"></i> <span><strong>Rwanda Space Agency (RSA)</strong><br><small style="color:#666;font-weight:400;">Rwanda's national space agency.</small></span></a>
+                </div>
+            </div>
+
+            <div class="tab-content active ns-cat" id="economics" style="margin-top:25px;scroll-margin-top:90px;">
+                <h2><i class="fas fa-coins" style="color:#d4af37;"></i> Economics</h2>
+                <p style="color:#666;margin-bottom:12px;">Economic research, data and analysis</p>
+                <div class="pdf-list">
+                    <a href="https://www.imf.org/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-coins"></i> <span><strong>International Monetary Fund (IMF)</strong><br><small style="color:#666;font-weight:400;">Global economic outlook, data and publications.</small></span></a>
+                    <a href="https://www.worldbank.org/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-coins"></i> <span><strong>World Bank</strong><br><small style="color:#666;font-weight:400;">Development economics, data and reports.</small></span></a>
+                    <a href="https://www.economist.com/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-coins"></i> <span><strong>The Economist</strong><br><small style="color:#666;font-weight:400;">Economics and world affairs.</small></span></a>
+                    <a href="https://cepr.org/voxeu" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-coins"></i> <span><strong>VoxEU (CEPR)</strong><br><small style="color:#666;font-weight:400;">Economists' columns and research.</small></span></a>
+                    <a href="https://www.nber.org/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-coins"></i> <span><strong>NBER</strong><br><small style="color:#666;font-weight:400;">US National Bureau of Economic Research papers.</small></span></a>
+                    <a href="https://www.afdb.org/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-coins"></i> <span><strong>African Development Bank</strong><br><small style="color:#666;font-weight:400;">Economic outlook and projects in Africa.</small></span></a>
+                    <a href="https://economicdashboard.minecofin.gov.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-coins"></i> <span><strong>Rwanda Economic Dashboard (MINECOFIN)</strong><br><small style="color:#666;font-weight:400;">Key Rwanda economic indicators.</small></span></a>
+                </div>
+            </div>
+
+            <div class="tab-content active ns-cat" id="rdb" style="margin-top:25px;scroll-margin-top:90px;">
+                <h2><i class="fas fa-building" style="color:#d4af37;"></i> Rwanda Development Board (RDB)</h2>
+                <p style="color:#666;margin-bottom:12px;">Investment, business registration and news</p>
+                <div class="pdf-list">
+                    <a href="https://rdb.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-building"></i> <span><strong>RDB – Official website</strong><br><small style="color:#666;font-weight:400;">Investment, business registration and doing business in Rwanda.</small></span></a>
+                    <a href="https://rdb.rw/media" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-building"></i> <span><strong>RDB – News &amp; media</strong><br><small style="color:#666;font-weight:400;">Press releases and latest news from RDB.</small></span></a>
+                </div>
+            </div>
+
+            <div class="tab-content active ns-cat" id="ministries" style="margin-top:25px;scroll-margin-top:90px;">
+                <h2><i class="fas fa-landmark" style="color:#d4af37;"></i> Rwandan ministries</h2>
+                <p style="color:#666;margin-bottom:12px;">Government ministries (from the official government portal)</p>
+                <div class="pdf-list">
+                    <a href="https://www.primature.gov.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-landmark"></i> <span><strong>Office of the Prime Minister</strong><br><small style="color:#666;font-weight:400;">Cabinet decisions and government programme.</small></span></a>
+                    <a href="https://www.minecofin.gov.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-landmark"></i> <span><strong>MINECOFIN – Finance and Economic Planning</strong><br><small style="color:#666;font-weight:400;">Budget, public debt, economic planning.</small></span></a>
+                    <a href="https://www.minicom.gov.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-landmark"></i> <span><strong>MINICOM – Trade and Industry</strong><br><small style="color:#666;font-weight:400;">Trade, industry and business policy.</small></span></a>
+                    <a href="https://www.minaffet.gov.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-landmark"></i> <span><strong>MINAFFET – Foreign Affairs</strong><br><small style="color:#666;font-weight:400;">Foreign affairs and international cooperation.</small></span></a>
+                    <a href="https://www.mineduc.gov.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-landmark"></i> <span><strong>MINEDUC – Education</strong><br><small style="color:#666;font-weight:400;">Education policy and news.</small></span></a>
+                    <a href="https://www.minict.gov.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-landmark"></i> <span><strong>MINICT – ICT and Innovation</strong><br><small style="color:#666;font-weight:400;">ICT and innovation policy.</small></span></a>
+                    <a href="https://www.mininfra.gov.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-landmark"></i> <span><strong>MININFRA – Infrastructure</strong><br><small style="color:#666;font-weight:400;">Transport, energy, water and housing.</small></span></a>
+                    <a href="https://www.minagri.gov.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-landmark"></i> <span><strong>MINAGRI – Agriculture and Animal Resources</strong><br><small style="color:#666;font-weight:400;">Agriculture and livestock.</small></span></a>
+                    <a href="https://www.minaloc.gov.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-landmark"></i> <span><strong>MINALOC – Local Government</strong><br><small style="color:#666;font-weight:400;">Local government and administration.</small></span></a>
+                    <a href="https://www.moh.gov.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-landmark"></i> <span><strong>MOH – Health</strong><br><small style="color:#666;font-weight:400;">Health services and news.</small></span></a>
+                    <a href="https://www.mifotra.gov.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-landmark"></i> <span><strong>MIFOTRA – Public Service and Labour</strong><br><small style="color:#666;font-weight:400;">Public service, labour and jobs.</small></span></a>
+                    <a href="https://www.minijust.gov.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-landmark"></i> <span><strong>MINIJUST – Justice</strong><br><small style="color:#666;font-weight:400;">Justice sector.</small></span></a>
+                    <a href="https://www.mininter.gov.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-landmark"></i> <span><strong>MININTER – Interior</strong><br><small style="color:#666;font-weight:400;">Internal security.</small></span></a>
+                    <a href="https://www.migeprof.gov.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-landmark"></i> <span><strong>MIGEPROF – Gender and Family Promotion</strong><br><small style="color:#666;font-weight:400;">Gender, family and children.</small></span></a>
+                    <a href="https://www.minubumwe.gov.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-landmark"></i> <span><strong>MINUBUMWE – National Unity and Civic Engagement</strong><br><small style="color:#666;font-weight:400;">National unity and civic education.</small></span></a>
+                    <a href="https://environment.prod.risa.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-landmark"></i> <span><strong>Ministry of Environment</strong><br><small style="color:#666;font-weight:400;">Environment and climate.</small></span></a>
+                    <a href="https://www.minema.gov.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-landmark"></i> <span><strong>MINEMA – Emergency Management</strong><br><small style="color:#666;font-weight:400;">Disaster management and refugees.</small></span></a>
+                    <a href="https://www.minisports.gov.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-landmark"></i> <span><strong>MINISPORTS – Sports</strong><br><small style="color:#666;font-weight:400;">Sports policy.</small></span></a>
+                    <a href="http://moya.gov.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-landmark"></i> <span><strong>MINIYOUTH – Youth and Arts</strong><br><small style="color:#666;font-weight:400;">Youth and arts.</small></span></a>
+                    <a href="http://www.mod.gov.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-landmark"></i> <span><strong>Ministry of Defence (MOD)</strong><br><small style="color:#666;font-weight:400;">Defence.</small></span></a>
+                    <a href="https://www.gov.rw/news" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-landmark"></i> <span><strong>Government of Rwanda – News</strong><br><small style="color:#666;font-weight:400;">Official government news.</small></span></a>
+                </div>
+            </div>
+
+            <div class="tab-content active ns-cat" id="affiliates" style="margin-top:25px;scroll-margin-top:90px;">
+                <h2><i class="fas fa-university" style="color:#d4af37;"></i> Affiliated agencies &amp; regulators</h2>
+                <p style="color:#666;margin-bottom:12px;">Institutions linked to the ministries</p>
+                <div class="pdf-list">
+                    <a href="https://www.bnr.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-university"></i> <span><strong>National Bank of Rwanda (BNR)</strong><br><small style="color:#666;font-weight:400;">Monetary policy, exchange rates, financial sector.</small></span></a>
+                    <a href="https://www.rra.gov.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-university"></i> <span><strong>Rwanda Revenue Authority (RRA)</strong><br><small style="color:#666;font-weight:400;">Taxes, customs and taxpayer services.</small></span></a>
+                    <a href="https://statistics.gov.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-university"></i> <span><strong>National Institute of Statistics (NISR)</strong><br><small style="color:#666;font-weight:400;">GDP, inflation and national statistics.</small></span></a>
+                    <a href="https://www.cma.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-university"></i> <span><strong>Capital Market Authority (CMA)</strong><br><small style="color:#666;font-weight:400;">Capital markets regulator.</small></span></a>
+                    <a href="https://rse.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-university"></i> <span><strong>Rwanda Stock Exchange (RSE)</strong><br><small style="color:#666;font-weight:400;">Stock exchange.</small></span></a>
+                    <a href="https://www.rgb.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-university"></i> <span><strong>Rwanda Governance Board (RGB)</strong><br><small style="color:#666;font-weight:400;">Governance and service delivery.</small></span></a>
+                    <a href="https://www.rppa.gov.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-university"></i> <span><strong>Rwanda Public Procurement Authority (RPPA)</strong><br><small style="color:#666;font-weight:400;">Public procurement regulator.</small></span></a>
+                    <a href="https://space.gov.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-university"></i> <span><strong>Rwanda Space Agency (RSA)</strong><br><small style="color:#666;font-weight:400;">Space sector development.</small></span></a>
+                </div>
+            </div>
+
+            <div class="tab-content active ns-cat" id="media" style="margin-top:25px;scroll-margin-top:90px;">
+                <h2><i class="fas fa-broadcast-tower" style="color:#d4af37;"></i> Rwandan news &amp; public media (including RBA)</h2>
+                <p style="color:#666;margin-bottom:12px;">Public broadcaster and national news outlets</p>
+                <div class="pdf-list">
+                    <a href="https://rba.co.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-broadcast-tower"></i> <span><strong>RBA – Rwanda Broadcasting Agency</strong><br><small style="color:#666;font-weight:400;">National public broadcaster: TV and radio news.</small></span></a>
+                    <a href="https://www.newtimes.co.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-broadcast-tower"></i> <span><strong>The New Times</strong><br><small style="color:#666;font-weight:400;">Rwanda's English-language newspaper.</small></span></a>
+                    <a href="https://en.igihe.com/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-broadcast-tower"></i> <span><strong>IGIHE (English)</strong><br><small style="color:#666;font-weight:400;">Politics, economy, technology and more.</small></span></a>
+                    <a href="https://ktpress.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-broadcast-tower"></i> <span><strong>KT Press</strong><br><small style="color:#666;font-weight:400;">Rwanda news and business.</small></span></a>
+                    <a href="https://taarifa.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-broadcast-tower"></i> <span><strong>Taarifa</strong><br><small style="color:#666;font-weight:400;">News in English, Kinyarwanda and French.</small></span></a>
+                    <a href="https://rwandatoday.africa/rwanda" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-broadcast-tower"></i> <span><strong>Rwanda Today</strong><br><small style="color:#666;font-weight:400;">Business and news from Rwanda.</small></span></a>
+                    <a href="https://rse.rw/" target="_blank" rel="noopener" class="ns-row"><i class="fas fa-broadcast-tower"></i> <span><strong>Public companies on the RSE</strong><br><small style="color:#666;font-weight:400;">Listed companies, prices and announcements (see Listed Companies).</small></span></a>
+                </div>
+            </div>
+
+            <div class="ns-empty" id="nsEmpty">No source matches your search.</div>
+        </div>
+    </section>
+
+    <script>
+    (function(){
+        var q=document.getElementById("nsSearch"),empty=document.getElementById("nsEmpty");
+        q.addEventListener("input",function(){
+            var v=q.value.trim().toLowerCase(),any=false;
+            document.querySelectorAll(".ns-cat").forEach(function(c){
+                var shown=0;
+                c.querySelectorAll(".ns-row").forEach(function(r){
+                    var ok=!v||r.textContent.toLowerCase().indexOf(v)>-1||c.querySelector("h2").textContent.toLowerCase().indexOf(v)>-1;
+                    r.style.display=ok?"":"none";if(ok)shown++;
+                });
+                c.style.display=shown?"":"none";if(shown)any=true;
+            });
+            empty.style.display=any?"none":"block";
+        });
+    })();
+    </script>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="copyright">
+                © 2026 MBA Specialisations Portal. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    </body>
+</html>
