@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBA Specialisations Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+.hero{padding:70px 0 50px;text-align:left;position:relative;overflow:hidden}
+.hero .hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:center}
+.hero .hero-text p{margin:0 0 22px;max-width:520px}
+.hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.hero-badges span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:7px 15px;border-radius:30px;font-size:.92rem}
+.hero-badges i{color:#d4af37;margin-right:6px}
+.hero-art{width:100%;height:auto;max-width:620px;margin:0 auto;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.hero-art .floaty{animation:floaty 6s ease-in-out infinite}
+.hero-art .stu{animation:hop 3.2s ease-in-out infinite}
+.hero-art .toss{animation:toss 4.5s ease-in-out infinite}
+.hero-art .spin{animation:spin 40s linear infinite;transform-box:fill-box;transform-origin:center}
+.hero-art .beat{animation:beat 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.hero-art .twinkle{animation:twinkle 3s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes toss{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(8deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.hero-art *{animation:none!important}}
+@media (max-width:860px){
+  .hero{text-align:center;padding:50px 0 30px}
+  .hero .hero-grid{grid-template-columns:1fr}
+  .hero .hero-text p{margin:0 auto 22px}
+  .hero-badges{justify-content:center}
+  .hero-art{max-width:460px}
+}
+</style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>MBA Portal</span>
+            </div>
+
+            <nav class="nav">
+                <a href="index.html" class="active">Home</a>
+                <div class="dropdown">
+                    <a href="#">Departments <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="finance.html">MBA Finance</a>
+                        <a href="project-management.html">MBA Project Management</a>
+                        <a href="hrm.html">MBA HRM</a>
+                        <a href="procurement.html">MBA Procurement & SC</a>
+                        <a href="accounting.html">MBA Accounting</a>
+                        <a href="marketing.html">MBA Marketing</a>
+                    </div>
+                </div>
+                <a href="#news">News</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="search-box">
+                <input type="text" placeholder="Search courses, lecturers...">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <h1>MBA Specialisations Portal</h1>
+                    <p>Access course modules, timetables, lecturers and learning materials for all six specialisations</p>
+                    <div class="hero-badges">
+                        <span><i class="fas fa-heartbeat"></i>Healthy minds</span>
+                        <span><i class="fas fa-graduation-cap"></i>Bright futures</span>
+                        <span><i class="fas fa-globe-africa"></i>A better world</span>
+                    </div>
+                    <a href="#departments" class="btn">Explore Departments</a>
+                </div>
+                <div class="hero-visual">
+<svg viewBox="0 0 600 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Healthy, happy students graduating and building a better world" class="hero-art">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#3b82f6" stop-opacity=".45"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="globe" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#60c0ff"/><stop offset="1" stop-color="#1e5a99"/></radialGradient>
+    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b8892b"/><stop offset="1" stop-color="#fcd34d"/></linearGradient>
+    <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22a06b"/><stop offset="1" stop-color="#136f4a"/></linearGradient>
+  <clipPath id="frame"><rect width="600" height="460" rx="34"/></clipPath>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c4b80"/><stop offset="1" stop-color="#0e2a4d"/></linearGradient>
+  </defs>
+  <g clip-path="url(#frame)">
+  <rect width="600" height="460" fill="url(#sky)"/>
+
+  <circle cx="300" cy="215" r="230" fill="url(#glow)"/>
+
+  <!-- stars -->
+  <g fill="#fde68a" class="twinkle"><circle cx="60" cy="160" r="2.5"/><circle cx="150" cy="40" r="2"/><circle cx="420" cy="30" r="2.5"/><circle cx="560" cy="200" r="2"/><circle cx="90" cy="250" r="2"/><circle cx="360" cy="14" r="2"/></g>
+
+  <!-- sun -->
+  <g transform="translate(515,95)"><g class="spin"><line x1="0" y1="-46" x2="0" y2="-62" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" transform="rotate(0)"/><line x1="0" y1="-46" x2="0" y2="-62" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" transform="rotate(30)"/><line x1="0" y1="-46" x2="0" y2="-62" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" transform="rotate(60)"/><line x1="0" y1="-46" x2="0" y2="-62" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" transform="rotate(90)"/><line x1="0" y1="-46" x2="0" y2="-62" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" transform="rotate(120)"/><line x1="0" y1="-46" x2="0" y2="-62" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" transform="rotate(150)"/><line x1="0" y1="-46" x2="0" y2="-62" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" transform="rotate(180)"/><line x1="0" y1="-46" x2="0" y2="-62" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" transform="rotate(210)"/><line x1="0" y1="-46" x2="0" y2="-62" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" transform="rotate(240)"/><line x1="0" y1="-46" x2="0" y2="-62" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" transform="rotate(270)"/><line x1="0" y1="-46" x2="0" y2="-62" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" transform="rotate(300)"/><line x1="0" y1="-46" x2="0" y2="-62" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" transform="rotate(330)"/></g><circle r="38" fill="#fbbf24"/><circle r="28" fill="#fde047"/></g>
+
+  <!-- globe -->
+  <g class="floaty">
+    <circle cx="300" cy="190" r="118" fill="url(#globe)"/>
+    <g opacity=".9" fill="#34d399">
+      <path d="M232 150 Q255 120 290 130 Q300 150 280 168 Q290 195 262 205 Q238 190 232 150 Z"/>
+      <path d="M320 140 Q355 125 380 150 Q372 180 350 175 Q338 200 345 225 Q320 230 318 200 Q330 170 320 140 Z"/>
+      <path d="M268 235 Q292 228 300 250 Q290 275 270 270 Q258 252 268 235 Z"/>
+    </g>
+    <ellipse cx="300" cy="190" rx="118" ry="44" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
+    <ellipse cx="300" cy="190" rx="52" ry="118" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
+    <circle cx="300" cy="190" r="118" fill="none" stroke="#bfe3ff" stroke-opacity=".5" stroke-width="3"/>
+  </g>
+
+  <!-- hills -->
+  <path d="M0 424 Q130 380 270 414 T600 398 L600 460 L0 460 Z" fill="url(#hill1)"/>
+  <path d="M0 440 Q160 412 320 436 T600 430 L600 460 L0 460 Z" fill="#0f5c3d"/>
+
+  <!-- rising bar chart (growth) -->
+  <g>
+    <rect x="22" y="378" width="22" height="40" rx="4" fill="url(#bar)"/>
+    <rect x="52" y="346" width="22" height="72" rx="4" fill="url(#bar)"/>
+    <rect x="82" y="306" width="22" height="112" rx="4" fill="url(#bar)"/>
+    <rect x="112" y="262" width="22" height="156" rx="4" fill="url(#bar)"/>
+    <path d="M24 360 L66 326 L96 288 L140 238" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="6 7"/>
+    <polygon points="146,232 126,236 140,252" fill="#fff"/>
+  </g>
+
+  <!-- tree + plants (better world) -->
+  <g transform="translate(-6,0)">
+    <rect x="552" y="352" width="10" height="70" fill="#7c4a21"/>
+    <circle cx="557" cy="334" r="30" fill="#22c55e"/><circle cx="535" cy="352" r="20" fill="#16a34a"/><circle cx="580" cy="350" r="22" fill="#4ade80"/>
+  </g>
+
+  <!-- health: heart + pulse -->
+  <g class="beat" transform="translate(70,84)">
+    <path d="M0 14 C-26 -8 -12 -30 0 -16 C12 -30 26 -8 0 14 Z" fill="#fb7185"/>
+    <path d="M-48 36 L-24 36 L-16 22 L-6 50 L4 28 L12 36 L48 36" stroke="#fda4af" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- tossed caps -->
+  <g class="toss" style="animation-delay:0s"><g transform="translate(150,120) scale(1)"><polygon points="-22,0 0,-9 22,0 0,9" fill="#1f2937"/><path d="M-11 3 L-11 10 Q0 15 11 10 L11 3 Z" fill="#111827"/><line x1="0" y1="0" x2="17" y2="2" stroke="#d4af37" stroke-width="1.8"/><line x1="17" y1="2" x2="17" y2="16" stroke="#d4af37" stroke-width="1.8"/><circle cx="17" cy="17" r="2.6" fill="#d4af37"/></g></g><g class="toss" style="animation-delay:0.8s"><g transform="translate(445,60) scale(0.9)"><polygon points="-22,0 0,-9 22,0 0,9" fill="#1f2937"/><path d="M-11 3 L-11 10 Q0 15 11 10 L11 3 Z" fill="#111827"/><line x1="0" y1="0" x2="17" y2="2" stroke="#d4af37" stroke-width="1.8"/><line x1="17" y1="2" x2="17" y2="16" stroke="#d4af37" stroke-width="1.8"/><circle cx="17" cy="17" r="2.6" fill="#d4af37"/></g></g><g class="toss" style="animation-delay:1.6s"><g transform="translate(255,52) scale(0.8)"><polygon points="-22,0 0,-9 22,0 0,9" fill="#1f2937"/><path d="M-11 3 L-11 10 Q0 15 11 10 L11 3 Z" fill="#111827"/><line x1="0" y1="0" x2="17" y2="2" stroke="#d4af37" stroke-width="1.8"/><line x1="17" y1="2" x2="17" y2="16" stroke="#d4af37" stroke-width="1.8"/><circle cx="17" cy="17" r="2.6" fill="#d4af37"/></g></g>
+
+  <!-- students -->
+  <g transform="translate(200,418) scale(0.95)" class="stu" style="animation-delay:0.0s"><rect x="-15" y="-42" width="12" height="34" rx="5" fill="#1f2937"/><rect x="3" y="-42" width="12" height="34" rx="5" fill="#1f2937"/><ellipse cx="-10" cy="-6" rx="13" ry="6" fill="#111827"/><ellipse cx="10" cy="-6" rx="13" ry="6" fill="#111827"/><path d="M-20 -142 L-46 -196" stroke="#f8fafc" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M20 -142 L46 -196" stroke="#f8fafc" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="-47" cy="-200" r="8" fill="#8d5524"/><circle cx="47" cy="-200" r="8" fill="#8d5524"/><path d="M-24 -150 Q0 -160 24 -150 L36 -38 Q0 -30 -36 -38 Z" fill="#f8fafc"/><path d="M-6 -154 L0 -118 L6 -154 Z" fill="#d4af37"/><circle cx="0" cy="-182" r="29" fill="#1b1b1b"/><rect x="-6" y="-160" width="12" height="12" fill="#8d5524"/><circle cx="0" cy="-176" r="20" fill="#8d5524"/><circle cx="-7" cy="-176" r="2.2" fill="#1f2937"/><circle cx="7" cy="-176" r="2.2" fill="#1f2937"/><path d="M-8 -168 Q0 -160 8 -168" stroke="#7f1d1d" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="-12" cy="-169" r="3" fill="#f87171" opacity=".35"/><circle cx="12" cy="-169" r="3" fill="#f87171" opacity=".35"/><path d="M-17 -192 L-17 -184 Q0 -178 17 -184 L17 -192 Z" fill="#111827"/><polygon points="-36,-196 0,-210 36,-196 0,-182" fill="#1f2937"/><line x1="0" y1="-196" x2="30" y2="-194" stroke="#d4af37" stroke-width="2.2"/><line x1="30" y1="-194" x2="30" y2="-172" stroke="#d4af37" stroke-width="2.2"/><circle cx="30" cy="-170" r="3.6" fill="#d4af37"/></g><g transform="translate(292,420) scale(1.05)" class="stu" style="animation-delay:0.4s"><rect x="-15" y="-42" width="12" height="34" rx="5" fill="#1f2937"/><rect x="3" y="-42" width="12" height="34" rx="5" fill="#1f2937"/><ellipse cx="-10" cy="-6" rx="13" ry="6" fill="#111827"/><ellipse cx="10" cy="-6" rx="13" ry="6" fill="#111827"/><path d="M-20 -142 L-44 -192" stroke="#d4af37" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="-45" cy="-196" r="8" fill="#e0ac69"/><path d="M20 -142 L36 -108" stroke="#d4af37" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="37" cy="-104" r="8" fill="#e0ac69"/><rect x="30" y="-122" width="30" height="9" rx="4" fill="#fdf6e3" transform="rotate(-35 45 -118)"/><rect x="52" y="-128" width="5" height="10" fill="#c0392b" transform="rotate(-35 45 -118)"/><path d="M-24 -150 Q0 -160 24 -150 L36 -38 Q0 -30 -36 -38 Z" fill="#d4af37"/><path d="M-6 -154 L0 -118 L6 -154 Z" fill="#d4af37"/><ellipse cx="0" cy="-182" rx="24" ry="24" fill="#4a2c12"/><rect x="-6" y="-160" width="12" height="12" fill="#e0ac69"/><circle cx="0" cy="-176" r="20" fill="#e0ac69"/><circle cx="-7" cy="-176" r="2.2" fill="#1f2937"/><circle cx="7" cy="-176" r="2.2" fill="#1f2937"/><path d="M-8 -168 Q0 -160 8 -168" stroke="#7f1d1d" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="-12" cy="-169" r="3" fill="#f87171" opacity=".35"/><circle cx="12" cy="-169" r="3" fill="#f87171" opacity=".35"/><path d="M-17 -192 L-17 -184 Q0 -178 17 -184 L17 -192 Z" fill="#111827"/><polygon points="-36,-196 0,-210 36,-196 0,-182" fill="#1f2937"/><line x1="0" y1="-196" x2="30" y2="-194" stroke="#d4af37" stroke-width="2.2"/><line x1="30" y1="-194" x2="30" y2="-172" stroke="#d4af37" stroke-width="2.2"/><circle cx="30" cy="-170" r="3.6" fill="#d4af37"/></g><g transform="translate(386,418) scale(1.0)" class="stu" style="animation-delay:0.8s"><rect x="-15" y="-42" width="12" height="34" rx="5" fill="#1f2937"/><rect x="3" y="-42" width="12" height="34" rx="5" fill="#1f2937"/><ellipse cx="-10" cy="-6" rx="13" ry="6" fill="#111827"/><ellipse cx="10" cy="-6" rx="13" ry="6" fill="#111827"/><path d="M-20 -142 L-46 -196" stroke="#25a18e" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M20 -142 L46 -196" stroke="#25a18e" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="-47" cy="-200" r="8" fill="#c68642"/><circle cx="47" cy="-200" r="8" fill="#c68642"/><path d="M-24 -150 Q0 -160 24 -150 L36 -38 Q0 -30 -36 -38 Z" fill="#25a18e"/><path d="M-6 -154 L0 -118 L6 -154 Z" fill="#d4af37"/><rect x="-25" y="-190" width="50" height="62" rx="22" fill="#111111"/><rect x="-6" y="-160" width="12" height="12" fill="#c68642"/><circle cx="0" cy="-176" r="20" fill="#c68642"/><circle cx="-7" cy="-176" r="2.2" fill="#1f2937"/><circle cx="7" cy="-176" r="2.2" fill="#1f2937"/><path d="M-8 -168 Q0 -160 8 -168" stroke="#7f1d1d" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="-12" cy="-169" r="3" fill="#f87171" opacity=".35"/><circle cx="12" cy="-169" r="3" fill="#f87171" opacity=".35"/><path d="M-17 -192 L-17 -184 Q0 -178 17 -184 L17 -192 Z" fill="#111827"/><polygon points="-36,-196 0,-210 36,-196 0,-182" fill="#1f2937"/><line x1="0" y1="-196" x2="30" y2="-194" stroke="#d4af37" stroke-width="2.2"/><line x1="30" y1="-194" x2="30" y2="-172" stroke="#d4af37" stroke-width="2.2"/><circle cx="30" cy="-170" r="3.6" fill="#d4af37"/></g><g transform="translate(486,420) scale(-0.93,0.93)" class="stu" style="animation-delay:1.2s"><rect x="-15" y="-42" width="12" height="34" rx="5" fill="#1f2937"/><rect x="3" y="-42" width="12" height="34" rx="5" fill="#1f2937"/><ellipse cx="-10" cy="-6" rx="13" ry="6" fill="#111827"/><ellipse cx="10" cy="-6" rx="13" ry="6" fill="#111827"/><path d="M-20 -142 L-46 -196" stroke="#e76f51" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M20 -142 L46 -190" stroke="#e76f51" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="47" cy="-194" r="8" fill="#f1c27d"/><circle cx="-47" cy="-200" r="8" fill="#f1c27d"/><path d="M-24 -150 Q0 -160 24 -150 L36 -38 Q0 -30 -36 -38 Z" fill="#e76f51"/><path d="M-6 -154 L0 -118 L6 -154 Z" fill="#d4af37"/><circle cx="0" cy="-208" r="10" fill="#7a4a21"/><ellipse cx="0" cy="-180" rx="24" ry="24" fill="#7a4a21"/><rect x="-6" y="-160" width="12" height="12" fill="#f1c27d"/><circle cx="0" cy="-176" r="20" fill="#f1c27d"/><circle cx="-7" cy="-176" r="2.2" fill="#1f2937"/><circle cx="7" cy="-176" r="2.2" fill="#1f2937"/><path d="M-8 -168 Q0 -160 8 -168" stroke="#7f1d1d" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="-12" cy="-169" r="3" fill="#f87171" opacity=".35"/><circle cx="12" cy="-169" r="3" fill="#f87171" opacity=".35"/><path d="M-17 -192 L-17 -184 Q0 -178 17 -184 L17 -192 Z" fill="#111827"/><polygon points="-36,-196 0,-210 36,-196 0,-182" fill="#1f2937"/><line x1="0" y1="-196" x2="30" y2="-194" stroke="#d4af37" stroke-width="2.2"/><line x1="30" y1="-194" x2="30" y2="-172" stroke="#d4af37" stroke-width="2.2"/><circle cx="30" cy="-170" r="3.6" fill="#d4af37"/></g>
+  </g>
+</svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="quick-links">
+        <div class="container">
+            <h2>Quick Access</h2>
+            <div class="icons-grid">
+                <a href="ulk-main-portal.html" class="icon-card">
+                    <i class="fas fa-university"></i>
+                    <span>ULK Main Portal</span>
+                </a>
+                <a href="finance-fees.html" class="icon-card">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>Finance & Fees</span>
+                </a>
+                <a href="student-portal.html" class="icon-card">
+                    <i class="fas fa-user-graduate"></i>
+                    <span>Student Portal</span>
+                </a>
+                <a href="library.html" class="icon-card">
+                    <i class="fas fa-book"></i>
+                    <span>Library</span>
+                </a>
+                <a href="academic-calendar.html" class="icon-card">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Academic Calendar</span>
+                </a>
+                <a href="contact.html" class="icon-card">
+                    <i class="fas fa-envelope"></i>
+                    <span>Contact Us</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="departments" id="departments">
+        <div class="container">
+            <h2>Our Six MBA Specialisations</h2>
+            <div class="dept-grid">
+                <a href="finance.html" class="dept-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>MBA Finance</h3>
+                    <p>Financial management, investment & banking</p>
+                </a>
+                <a href="project-management.html" class="dept-card">
+                    <i class="fas fa-tasks"></i>
+                    <h3>MBA Project Management</h3>
+                    <p>Planning, execution and project leadership</p>
+                </a>
+                <a href="hrm.html" class="dept-card">
+                    <i class="fas fa-users"></i>
+                    <h3>MBA HRM</h3>
+                    <p>Human resource and organisational development</p>
+                </a>
+                <a href="procurement.html" class="dept-card">
+                    <i class="fas fa-truck"></i>
+                    <h3>MBA Procurement & SC</h3>
+                    <p>Supply chain and procurement excellence</p>
+                </a>
+                <a href="accounting.html" class="dept-card">
+                    <i class="fas fa-calculator"></i>
+                    <h3>MBA Accounting</h3>
+                    <p>Financial reporting and accounting systems</p>
+                </a>
+                <a href="marketing.html" class="dept-card">
+                    <i class="fas fa-bullhorn"></i>
+                    <h3>MBA Marketing</h3>
+                    <p>Strategic marketing and brand management</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="news" id="news">
+        <div class="container">
+            <h2>News &amp; Gallery</h2>
+            <div class="news-grid">
+                <a class="news-card" href="news.html#business" style="text-decoration:none;display:block;">
+                    <div class="news-img" style="height:110px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-newspaper" style="font-size:2.4rem;color:#d4af37;"></i></div>
+                    <h4>Business news websites</h4>
+                    <p>Global and regional business news</p>
+                </a>
+                <a class="news-card" href="news.html#capital" style="text-decoration:none;display:block;">
+                    <div class="news-img" style="height:110px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-chart-line" style="font-size:2.4rem;color:#d4af37;"></i></div>
+                    <h4>Capital markets</h4>
+                    <p>Stock exchanges, regulators and market news</p>
+                </a>
+                <a class="news-card" href="news.html#project" style="text-decoration:none;display:block;">
+                    <div class="news-img" style="height:110px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-tasks" style="font-size:2.4rem;color:#d4af37;"></i></div>
+                    <h4>Project management</h4>
+                    <p>Professional bodies and project news</p>
+                </a>
+                <a class="news-card" href="news.html#supply" style="text-decoration:none;display:block;">
+                    <div class="news-img" style="height:110px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-truck" style="font-size:2.4rem;color:#d4af37;"></i></div>
+                    <h4>Supply chain &amp; procurement</h4>
+                    <p>Logistics, procurement and supply chain news</p>
+                </a>
+                <a class="news-card" href="news.html#space" style="text-decoration:none;display:block;">
+                    <div class="news-img" style="height:110px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-rocket" style="font-size:2.4rem;color:#d4af37;"></i></div>
+                    <h4>Space business</h4>
+                    <p>Space industry and the Rwanda Space Agency</p>
+                </a>
+                <a class="news-card" href="news.html#economics" style="text-decoration:none;display:block;">
+                    <div class="news-img" style="height:110px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-coins" style="font-size:2.4rem;color:#d4af37;"></i></div>
+                    <h4>Economics</h4>
+                    <p>Economic research, data and analysis</p>
+                </a>
+                <a class="news-card" href="news.html#rdb" style="text-decoration:none;display:block;">
+                    <div class="news-img" style="height:110px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-building" style="font-size:2.4rem;color:#d4af37;"></i></div>
+                    <h4>Rwanda Development Board (RDB)</h4>
+                    <p>Investment, business registration and news</p>
+                </a>
+                <a class="news-card" href="news.html#ministries" style="text-decoration:none;display:block;">
+                    <div class="news-img" style="height:110px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-landmark" style="font-size:2.4rem;color:#d4af37;"></i></div>
+                    <h4>Rwandan ministries</h4>
+                    <p>Government ministries (from the official government portal)</p>
+                </a>
+                <a class="news-card" href="news.html#affiliates" style="text-decoration:none;display:block;">
+                    <div class="news-img" style="height:110px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-university" style="font-size:2.4rem;color:#d4af37;"></i></div>
+                    <h4>Affiliated agencies &amp; regulators</h4>
+                    <p>Institutions linked to the ministries</p>
+                </a>
+                <a class="news-card" href="news.html#media" style="text-decoration:none;display:block;">
+                    <div class="news-img" style="height:110px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-broadcast-tower" style="font-size:2.4rem;color:#d4af37;"></i></div>
+                    <h4>Rwandan news &amp; public media (including RBA)</h4>
+                    <p>Public broadcaster and national news outlets</p>
+                </a>
+            </div>
+            <p style="text-align:center;margin-top:30px;"><a class="btn" href="news.html"><i class="fas fa-newspaper"></i> See all news sources</a></p>
+        </div>
+    </section>
+
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>MBA Portal</h3>
+                    <p>Official portal for MBA specialisations. Access modules, materials and academic information.</p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <a href="https://www.ulk.ac.rw" target="_blank">ULK Website</a>
+                    <a href="student-portal.html">Student Portal</a>
+                    <a href="library.html">Library</a>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> info@ulk.ac.rw</p>
+                    <p><i class="fas fa-phone"></i> +250 788 304 086</p>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2026 MBA Specialisations Portal. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
