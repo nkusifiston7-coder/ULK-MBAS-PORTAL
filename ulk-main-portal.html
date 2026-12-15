@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ULK Main Portal | MBA Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>MBA Portal</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <div class="dropdown">
+                    <a href="#">Departments <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="finance.html">MBA Finance</a>
+                        <a href="project-management.html">MBA Project Management</a>
+                        <a href="hrm.html">MBA HRM</a>
+                        <a href="procurement.html">MBA Procurement & SC</a>
+                        <a href="accounting.html">MBA Accounting</a>
+                        <a href="marketing.html">MBA Marketing</a>
+                    </div>
+                </div>
+                <a href="index.html#news">News</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="dept-header">
+        <div class="container">
+            <h1><i class="fas fa-university"></i> ULK Main Portal</h1>
+            <p>Timetable, course modules and learning resources of all six MBA specialisations</p>
+        </div>
+    </section>
+
+    <section class="dept-content">
+        <div class="container">
+            <div class="tabs">
+                <button class="tab-btn" onclick="document.getElementById('timetable').scrollIntoView({behavior:'smooth'})">Timetable</button>
+                <button class="tab-btn" onclick="document.getElementById('common').scrollIntoView({behavior:'smooth'})">Common Modules</button>
+                <button class="tab-btn" onclick="document.getElementById('finance').scrollIntoView({behavior:'smooth'})">Finance</button>
+                <button class="tab-btn" onclick="document.getElementById('project-management').scrollIntoView({behavior:'smooth'})">Project Mgmt</button>
+                <button class="tab-btn" onclick="document.getElementById('hrm').scrollIntoView({behavior:'smooth'})">HRM</button>
+                <button class="tab-btn" onclick="document.getElementById('procurement').scrollIntoView({behavior:'smooth'})">Procurement & SC</button>
+                <button class="tab-btn" onclick="document.getElementById('accounting').scrollIntoView({behavior:'smooth'})">Accounting</button>
+                <button class="tab-btn" onclick="document.getElementById('marketing').scrollIntoView({behavior:'smooth'})">Marketing</button>
+                <button class="tab-btn" onclick="document.getElementById('links').scrollIntoView({behavior:'smooth'})">Quick Links</button>
+                
+            </div>
+
+            <div class="tab-content active" id="timetable">
+                <h2>Timetable &amp; Academic Calendar</h2>
+                <p>Official timetable for all MBA specialisations.</p>
+                <iframe src="TIME%20TABLE.pdf" width="100%" height="700" style="border:1px solid #ccc;"></iframe>
+                <br><br>
+                <a href="TIME%20TABLE.pdf" class="btn" target="_blank">Open / Download Timetable (PDF)</a>
+            </div>
+
+            <div class="tab-content active" id="common" style="margin-top:25px;">
+                <h2>Course Modules</h2>
+                <h3>Common Modules (all 6 departments)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Module Name</th>
+                            <th>Credits</th>
+                            <th>Lecturer / E-Learning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>MBC9111</td>
+                            <td>Accounting for Managers</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>MBC9112</td>
+                            <td>Financial Management</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>MBC9113</td>
+                            <td>Leadership and Management</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>MBC9114</td>
+                            <td>Quantitative Methods for Managers</td>
+                            <td>15</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>MBC9115</td>
+                            <td>Law, Corporate Governance, and Ethics</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>MBC9116</td>
+                            <td>Project Management</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>MBC9121</td>
+                            <td>Marketing Management</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>MBC9122</td>
+                            <td>Human Resource Management</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>MBC9123</td>
+                            <td>Managerial Economics</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>MBC9124</td>
+                            <td>Strategic Management</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>MBC9125</td>
+                            <td>Research Methodology</td>
+                            <td>15</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content active" id="finance" style="margin-top:25px;">
+                <h2><i class="fas fa-chart-line"></i> MBA Finance</h2>
+                <h3>Specialisation Modules</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Module Name</th>
+                            <th>Credits</th>
+                            <th>Lecturer / E-Learning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>—</td>
+                            <td>International Finance and Trade</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Financial Markets and Institutions</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Investments Analysis and Portfolio Management</td>
+                            <td>15</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Advanced Corporate Finance</td>
+                            <td>15</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Fintech</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Thesis</td>
+                            <td>60</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <br>
+                <a href="finance.html" class="btn">Open MBA Finance page</a>
+            </div>
+
+            <div class="tab-content active" id="project-management" style="margin-top:25px;">
+                <h2><i class="fas fa-tasks"></i> MBA Project Management</h2>
+                <h3>Specialisation Modules</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Module Name</th>
+                            <th>Credits</th>
+                            <th>Lecturer / E-Learning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>—</td>
+                            <td>Fundamentals of Project Management</td>
+                            <td>15</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Project Financing and Procurement Management</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Project Monitoring and Evaluation</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Project Risk Management</td>
+                            <td>15</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Project Quality Management and Evaluation</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Thesis</td>
+                            <td>60</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <br>
+                <a href="project-management.html" class="btn">Open MBA Project Management page</a>
+            </div>
+
+            <div class="tab-content active" id="hrm" style="margin-top:25px;">
+                <h2><i class="fas fa-users"></i> MBA HRM</h2>
+                <h3>Specialisation Modules</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Module Name</th>
+                            <th>Credits</th>
+                            <th>Lecturer / E-Learning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>—</td>
+                            <td>International Human Resource Management</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Management of Safety and Health</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Performance Management Systems</td>
+                            <td>15</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Human Resource Planning and Development</td>
+                            <td>15</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Labor Law and Industrial Relations</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Thesis</td>
+                            <td>60</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <br>
+                <a href="hrm.html" class="btn">Open MBA HRM page</a>
+            </div>
+
+            <div class="tab-content active" id="procurement" style="margin-top:25px;">
+                <h2><i class="fas fa-truck"></i> MBA Procurement &amp; SC</h2>
+                <h3>Specialisation Modules</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Module Name</th>
+                            <th>Credits</th>
+                            <th>Lecturer / E-Learning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>—</td>
+                            <td>International Supply Chain Management</td>
+                            <td>15</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Legal and Ethical Issues in Procurement and Supply Chain</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Public Procurement and Policy Frameworks</td>
+                            <td>15</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Negotiation and Supplier Relationship Management</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Strategic Warehousing and Inventory Management</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Thesis</td>
+                            <td>60</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <br>
+                <a href="procurement.html" class="btn">Open MBA Procurement &amp; SC page</a>
+            </div>
+
+            <div class="tab-content active" id="accounting" style="margin-top:25px;">
+                <h2><i class="fas fa-calculator"></i> MBA Accounting</h2>
+                <h3>Specialisation Modules</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Module Name</th>
+                            <th>Credits</th>
+                            <th>Lecturer / E-Learning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>—</td>
+                            <td>Advanced Financial Accounting</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Computer Applications in Accounting</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Advanced Taxation</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Advanced Cost and Management Accounting</td>
+                            <td>15</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Advanced Financial Reporting</td>
+                            <td>15</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Thesis</td>
+                            <td>60</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <br>
+                <a href="accounting.html" class="btn">Open MBA Accounting page</a>
+            </div>
+
+            <div class="tab-content active" id="marketing" style="margin-top:25px;">
+                <h2><i class="fas fa-bullhorn"></i> MBA Marketing</h2>
+                <h3>Specialisation Modules</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Module Name</th>
+                            <th>Credits</th>
+                            <th>Lecturer / E-Learning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>—</td>
+                            <td>Strategic Marketing Management</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Product Planning and Development</td>
+                            <td>15</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Consumer Behavior</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Digital Marketing</td>
+                            <td>10</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>International Marketing</td>
+                            <td>15</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                        <tr>
+                            <td>—</td>
+                            <td>Thesis</td>
+                            <td>60</td>
+                            <td><a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" target="_blank"><i class="fas fa-external-link-alt"></i> Open on E-Learning</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <br>
+                <a href="marketing.html" class="btn">Open MBA Marketing page</a>
+            </div>
+
+            <div class="tab-content active" id="lecturers" style="margin-top:25px;">
+                <h2>Lecturers &amp; Course Materials</h2>
+                <p>Lecturers, lecture notes, slides and other materials are available on the ULK E-Learning platform.</p>
+                <br>
+                <a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" class="btn" target="_blank"><i class="fas fa-chalkboard-teacher"></i> View Lecturers on E-Learning</a>
+                <a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" class="btn" target="_blank"><i class="fas fa-file-pdf"></i> Open Course Materials on E-Learning</a>
+            </div>
+
+            <div class="tab-content active" id="links" style="margin-top:25px;">
+                <h2>Useful Links</h2>
+                <div class="pdf-list">
+                    <a href="https://ulk.schoolgear.co.rw/" target="_blank"><i class="fas fa-school"></i> ULK School Gear for Masters</a>
+                    <a href="https://elearningv2.ulk.ac.rw/" target="_blank"><i class="fas fa-laptop"></i> ULK E-Learning Platform</a>
+                    <a href="https://scholar.google.com/schhp?hl=en&amp;as_sdt=0,5" target="_blank"><i class="fas fa-graduation-cap"></i> Google Scholar</a>
+                    <a href="https://claude.ai/new" target="_blank"><i class="fas fa-robot"></i> Claude AI</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="copyright">
+                © 2026 MBA Specialisations Portal. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    </body>
+</html>
