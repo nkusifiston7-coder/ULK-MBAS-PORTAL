@@ -1,12 +1,17 @@
 /* ==========================================================
-   theme.css  -  change colors here, no other file needed
+   theme-improved.css
+   Beautiful Rwandan landscape + ribbon upgrade
+   Drop this over your existing theme.css (or rename it)
    ========================================================== */
+
 :root {
-  --dark-1: #0b3d2e;   /* header, hero and footer dark color */
-  --dark-2: #14664c;   /* lighter shade used in the moving gradient */
-  --dark-3: #0b2545;   /* third gradient color */
-  --accent: #ff9f1c;   /* buttons, active link, icons, clock time */
-  --accent-rgb: 255, 159, 28; /* same as accent, as R, G, B (for glow) */
+  --dark-1: #0b3d2e;          /* deep forest green */
+  --dark-2: #14664c;          /* mid green */
+  --dark-3: #0b2545;          /* deep blue */
+  --accent: #ff9f1c;          /* warm golden (Rwanda sun) */
+  --accent-rgb: 255, 159, 28;
+  --gold: #ffd166;
+  --cream: #fff8ef;
 }
 
 /* ---------- Header ---------- */
@@ -76,15 +81,212 @@
   color: var(--accent);
   letter-spacing: 1px;
 }
-
-/* Hide the date on small screens so the header does not get crowded */
 @media (max-width: 900px) {
   #clock #clock-date { display: none; }
 }
 
 
 /* ==========================================================
-   QUICK ACCESS SECTION: dark forest background (replaces white)
+   DEPARTMENTS SECTION – Rwandan landscape animated background
+   This is the white area you wanted improved
+   ========================================================== */
+.departments {
+  position: relative;
+  padding: 90px 0 100px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #e8f5e9 0%, #f1f8e9 40%, #fff8e1 100%);
+}
+
+/* soft animated hills silhouette at the bottom of the section */
+.departments::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 180px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 180' preserveAspectRatio='none'%3E%3Cpath fill='%230b3d2e' fill-opacity='0.12' d='M0,120 C240,40 480,160 720,100 C960,40 1200,140 1440,80 L1440,180 L0,180 Z'/%3E%3Cpath fill='%230b3d2e' fill-opacity='0.18' d='M0,140 C200,80 400,160 720,110 C1040,60 1240,150 1440,100 L1440,180 L0,180 Z'/%3E%3C/svg%3E") no-repeat bottom center;
+  background-size: cover;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* gentle floating light orbs (sun rays / fireflies feeling) */
+.departments::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 209, 102, 0.25) 0%, transparent 35%),
+    radial-gradient(circle at 85% 30%, rgba(255, 159, 28, 0.18) 0%, transparent 40%),
+    radial-gradient(circle at 50% 80%, rgba(20, 102, 76, 0.12) 0%, transparent 45%);
+  animation: softGlow 12s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes softGlow {
+  0%   { opacity: 0.7; transform: scale(1); }
+  100% { opacity: 1;   transform: scale(1.05); }
+}
+
+.departments .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================
+   BEAUTIFUL RIBBON – main upgrade
+   ========================================================== */
+.ribbon,
+.departments h2,
+.quick-links h2,
+.news h2 {
+  display: table;
+  margin: 0 auto 55px;
+  position: relative;
+  padding: 16px 78px;
+  text-align: center;
+  font-size: clamp(1.25rem, 3.2vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #1b1200 !important;
+  background: linear-gradient(
+    110deg,
+    #e07f00 0%,
+    var(--accent) 25%,
+    var(--gold) 50%,
+    var(--accent) 75%,
+    #e07f00 100%
+  ) !important;
+  background-size: 300% 100%;
+  animation: ribbonShine 6s linear infinite;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% - 32px) 50%,
+    100% 100%,
+    0 100%,
+    32px 50%
+  );
+  box-shadow:
+    0 8px 25px rgba(224, 127, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* small decorative ends on the ribbon */
+.departments h2::before,
+.departments h2::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  background: #c96f00;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 0 0 4px rgba(255, 209, 102, 0.5);
+}
+.departments h2::before { left: 18px; }
+.departments h2::after  { right: 18px; }
+
+@keyframes ribbonShine {
+  from { background-position: 0% 50%; }
+  to   { background-position: 300% 50%; }
+}
+
+/* ==========================================================
+   Department cards – clean white on landscape
+   ========================================================== */
+.dept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+.dept-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 38px 28px;
+  border-radius: 18px;
+  text-align: center;
+  text-decoration: none;
+  color: #333;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 10px 30px rgba(11, 61, 46, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.04);
+  position: relative;
+  overflow: hidden;
+}
+
+.dept-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--dark-1), var(--accent), var(--gold));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.dept-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow:
+    0 22px 45px rgba(11, 61, 46, 0.15),
+    0 8px 20px rgba(255, 159, 28, 0.12);
+  border-color: rgba(255, 159, 28, 0.4);
+  background: #fff;
+}
+
+.dept-card:hover::before {
+  opacity: 1;
+}
+
+.dept-card i {
+  font-size: 2.6rem;
+  color: var(--dark-1);
+  margin-bottom: 18px;
+  transition: transform 0.35s, color 0.35s;
+}
+
+.dept-card:hover i {
+  transform: scale(1.15);
+  color: var(--accent);
+}
+
+.dept-card h3 {
+  color: var(--dark-1);
+  margin-bottom: 10px;
+  font-size: 1.25rem;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.dept-card h3::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  margin: 10px auto 0;
+  border-radius: 3px;
+  background: var(--accent);
+  transition: width 0.4s;
+}
+
+.dept-card:hover h3::after {
+  width: 80px;
+}
+
+.dept-card p {
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ==========================================================
+   Keep existing scene + gorilla styles (they are already good)
    ========================================================== */
 .quick-links {
   background: linear-gradient(180deg, #041a13 0%, var(--dark-1) 55%, #0a2e23 100%) !important;
@@ -94,9 +296,6 @@
   padding-bottom: 70px !important;
 }
 
-/* ==========================================================
-   ANIMATED SCENE: Rwandan mountain gorilla + 6 specialisations
-   ========================================================== */
 .scene {
   position: relative;
   min-height: 600px;
@@ -123,7 +322,6 @@
   z-index: 1;
 }
 
-/* glowing halo behind gorilla */
 .glow {
   position: absolute;
   left: 50%; bottom: 60px;
@@ -138,7 +336,6 @@
   50%      { opacity: 1;   transform: translateX(-50%) scale(1.08); }
 }
 
-/* drifting mist */
 .mist {
   position: absolute;
   left: 0; width: 200%;
@@ -155,7 +352,6 @@
   to   { transform: translateX(-50%); }
 }
 
-/* floating sparks (fireflies) */
 .spark {
   position: absolute;
   left: var(--x); top: var(--y);
@@ -175,7 +371,6 @@
   100% { opacity: 0; transform: translateY(-50px); }
 }
 
-/* gorilla */
 .gorilla-wrap {
   position: relative;
   z-index: 3;
@@ -208,7 +403,6 @@
   97%           { transform: scaleY(.08); }
 }
 
-/* the six specialisation badges */
 .badges { position: static; }
 .badge {
   display: flex;
@@ -247,7 +441,6 @@
   50%      { box-shadow: 0 0 0 10px rgba(var(--accent-rgb), 0); }
 }
 
-/* positions on desktop */
 @media (min-width: 901px) {
   .badge { position: absolute; }
   .b1 { left: 5%;  top: 22%; animation-delay: 0s; }
@@ -258,7 +451,6 @@
   .b6 { right: 2%; top: 70%; animation-delay: 2s; }
 }
 
-/* phones and tablets */
 @media (max-width: 900px) {
   .scene {
     flex-direction: column;
@@ -287,70 +479,7 @@
   .badges { grid-template-columns: 1fr; }
 }
 
-/* ==========================================================
-   BEAUTIFUL RIBBON TITLES
-   ========================================================== */
-.ribbon,
-.quick-links h2,
-.departments h2,
-.news h2 {
-  display: table;
-  margin: 0 auto 45px;
-  position: relative;
-  padding: 14px 70px;
-  text-align: center;
-  font-size: clamp(1.2rem, 3vw, 2rem);
-  font-weight: 800;
-  letter-spacing: .6px;
-  color: #1b1200 !important;
-  background: linear-gradient(110deg, var(--accent) 0%, #ffd166 40%, var(--accent) 60%, #e07f00 100%) !important;
-  background-size: 250% 100%;
-  animation: ribbonShine 5s linear infinite;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 28px) 50%, 100% 100%, 0 100%, 28px 50%);
-}
-.quick-links h2::after,
-.departments h2::after,
-.news h2::after { display: none !important; }
-.scene-head .ribbon { display: inline-block; font-size: clamp(1rem, 2.4vw, 1.5rem); padding: 12px 60px; }
-@keyframes ribbonShine {
-  from { background-position: 0% 50%; }
-  to   { background-position: 250% 50%; }
-}
-
-/* Card titles get an animated gold underline */
-.dept-card h3, .news-card h4 { position: relative; padding-bottom: 12px; }
-.dept-card h3::after,
-.news-card h4::after {
-  content: "";
-  display: block;
-  width: 36px; height: 3px;
-  margin: 8px auto 0;
-  border-radius: 3px;
-  background: var(--accent);
-  transition: width .35s;
-}
-.dept-card:hover h3::after,
-.news-card:hover h4::after { width: 90px; }
-
-.icon-card span { font-weight: 700; }
-
-/* Footer titles */
-.footer h3, .footer h4 {
-  border-left: 4px solid var(--accent);
-  padding-left: 10px;
-}
-
-/* ==========================================================
-   SCROLL REVEAL (cards fade up as you scroll)
-   ========================================================== */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(35px);
-  transition: opacity .8s ease, transform .8s ease;
-}
-.js .reveal.in { opacity: 1; transform: none; }
-
-/* Respect visitors who turn animations off */
+/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
