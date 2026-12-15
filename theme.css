@@ -482,4 +482,253 @@
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
+}/* ==========================================================
+   NEWS & GALLERY – Premium flower redesign
+   Add this at the end of your theme.css  OR replace the news styles
+   ========================================================== */
+
+/* Section background – soft garden feeling */
+.news {
+  position: relative;
+  padding: 90px 0 100px;
+  background: linear-gradient(180deg, #fdf8f3 0%, #f8f1e9 40%, #f3e9dc 100%);
+  overflow: hidden;
+}
+
+/* Subtle floating petals / light orbs */
+.news::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(255, 183, 197, 0.25) 0%, transparent 40%),
+    radial-gradient(circle at 90% 30%, rgba(255, 214, 160, 0.22) 0%, transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(180, 220, 180, 0.18) 0%, transparent 45%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.news .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Ribbon for News section */
+.news h2 {
+  display: table;
+  margin: 0 auto 55px;
+  position: relative;
+  padding: 16px 78px;
+  text-align: center;
+  font-size: clamp(1.25rem, 3.2vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #1b1200 !important;
+  background: linear-gradient(
+    110deg,
+    #e07f00 0%,
+    #ff9f1c 25%,
+    #ffd166 50%,
+    #ff9f1c 75%,
+    #e07f00 100%
+  ) !important;
+  background-size: 300% 100%;
+  animation: ribbonShine 6s linear infinite;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% - 32px) 50%,
+    100% 100%,
+    0 100%,
+    32px 50%
+  );
+  box-shadow:
+    0 8px 25px rgba(224, 127, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+@keyframes ribbonShine {
+  from { background-position: 0% 50%; }
+  to   { background-position: 300% 50%; }
+}
+
+/* Grid */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+/* ========== Beautiful News Cards ========== */
+.news-card {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  text-decoration: none !important;
+  display: block;
+  color: #333;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 12px 30px rgba(80, 50, 20, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+}
+
+.news-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow:
+    0 25px 50px rgba(80, 50, 20, 0.14),
+    0 10px 25px rgba(255, 159, 28, 0.12);
+}
+
+/* Image area – beautiful flower photos */
+.news-img {
+  height: 160px !important;
+  background-size: cover !important;
+  background-position: center !important;
+  position: relative;
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: flex-start !important;
+  padding: 16px !important;
+  transition: transform 0.5s ease;
+}
+
+.news-card:hover .news-img {
+  transform: scale(1.06);
+}
+
+/* Soft gradient overlay on images for text readability */
+.news-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(20, 15, 10, 0.55) 0%,
+    rgba(20, 15, 10, 0.15) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Icon becomes a small elegant badge */
+.news-img i {
+  position: relative;
+  z-index: 2;
+  font-size: 1.1rem !important;
+  color: #fff !important;
+  background: rgba(255, 159, 28, 0.9);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Text content */
+.news-card h4 {
+  padding: 18px 20px 6px !important;
+  color: #1a2e22 !important;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.news-card p {
+  padding: 0 20px 22px !important;
+  color: #5a6a60 !important;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Gold underline accent under title */
+.news-card h4 {
+  position: relative;
+  padding-bottom: 12px !important;
+}
+
+.news-card h4::after {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 3px;
+  margin-top: 10px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #ff9f1c, #ffd166);
+  transition: width 0.35s ease;
+}
+
+.news-card:hover h4::after {
+  width: 70px;
+}
+
+/* ========== Flower image assignments (beautiful free Unsplash photos) ========== */
+
+/* 1. Business news – soft pink roses */
+.news-card:nth-child(1) .news-img {
+  background-image: url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600&q=80');
+}
+
+/* 2. Capital markets – golden sunflowers */
+.news-card:nth-child(2) .news-img {
+  background-image: url('https://images.unsplash.com/photo-1597848212624-e593bb8c3554?w=600&q=80');
+}
+
+/* 3. Project management – lavender fields */
+.news-card:nth-child(3) .news-img {
+  background-image: url('https://images.unsplash.com/photo-1499002233927-81e1773b5d37?w=600&q=80');
+}
+
+/* 4. Supply chain – tropical hibiscus */
+.news-card:nth-child(4) .news-img {
+  background-image: url('https://images.unsplash.com/photo-1562690868-60bbe7293e94?w=600&q=80');
+}
+
+/* 5. Space business – blue hydrangea / cosmos feel */
+.news-card:nth-child(5) .news-img {
+  background-image: url('https://images.unsplash.com/photo-1468327768538-e0e2f2c2a5d0?w=600&q=80');
+}
+
+/* 6. Economics – soft peach roses */
+.news-card:nth-child(6) .news-img {
+  background-image: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&q=80');
+}
+
+/* 7. RDB – bright yellow flowers */
+.news-card:nth-child(7) .news-img {
+  background-image: url('https://images.unsplash.com/photo-1508610048659-a06b669e3321?w=600&q=80');
+}
+
+/* 8. Ministries – elegant white flowers */
+.news-card:nth-child(8) .news-img {
+  background-image: url('https://images.unsplash.com/photo-1462275646994-a4c7c0f0a7e0?w=600&q=80');
+}
+
+/* 9. Affiliates – purple orchid style */
+.news-card:nth-child(9) .news-img {
+  background-image: url('https://images.unsplash.com/photo-1455659817273-f96807779a8a?w=600&q=80');
+}
+
+/* 10. Media – vibrant red/orange flowers */
+.news-card:nth-child(10) .news-img {
+  background-image: url('https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=600&q=80');
+}
+
+/* Button under the grid */
+.news .btn {
+  margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .news-img {
+    height: 140px !important;
+  }
 }
