@@ -1,0 +1,266 @@
+/* ==========================================================
+   NEWS & GALLERY – Traditional Rwandan Culture Edition
+   Intore dancers • Imigongo patterns • Rwandan flowers
+   ========================================================== */
+
+/* Soft warm Rwandan-inspired background */
+.news {
+  position: relative;
+  padding: 90px 0 110px;
+  background: linear-gradient(180deg, #fdf8f0 0%, #f7f0e4 50%, #f3e9d8 100%);
+  overflow: hidden;
+}
+
+/* Subtle Imigongo-inspired pattern overlay */
+.news::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 40 L20 20 L40 40 L20 60 Z M40 40 L60 20 L80 40 L60 60 Z' fill='%230b3d2e'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Soft light orbs */
+.news::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 183, 77, 0.18) 0%, transparent 40%),
+    radial-gradient(circle at 88% 25%, rgba(255, 140, 66, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 50% 85%, rgba(11, 61, 46, 0.08) 0%, transparent 45%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.news .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* ========== BRIGHT GOLDEN RIBBON (very visible) ========== */
+.news h2 {
+  display: table !important;
+  margin: 0 auto 55px !important;
+  position: relative;
+  padding: 18px 82px !important;
+  text-align: center;
+  font-size: clamp(1.35rem, 3.4vw, 2.2rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: 1px;
+  color: #1a1200 !important;
+  background: linear-gradient(
+    110deg,
+    #e67e00 0%,
+    #ff9f1c 20%,
+    #ffd166 45%,
+    #ffb84d 55%,
+    #ff9f1c 80%,
+    #e67e00 100%
+  ) !important;
+  background-size: 300% 100%;
+  animation: ribbonShine 5.5s linear infinite;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% - 34px) 50%,
+    100% 100%,
+    0 100%,
+    34px 50%
+  );
+  box-shadow:
+    0 10px 30px rgba(230, 126, 0, 0.45),
+    0 4px 12px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.4);
+  z-index: 3;
+}
+
+@keyframes ribbonShine {
+  from { background-position: 0% 50%; }
+  to   { background-position: 300% 50%; }
+}
+
+/* ========== NEWS GRID ========== */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+/* ========== PREMIUM CARDS ========== */
+.news-card {
+  background: #fff;
+  border-radius: 22px;
+  overflow: hidden;
+  text-decoration: none !important;
+  display: block;
+  color: #333;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 14px 35px rgba(60, 40, 15, 0.09),
+    0 3px 10px rgba(0, 0, 0, 0.04);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+}
+
+.news-card:hover {
+  transform: translateY(-14px) scale(1.025);
+  box-shadow:
+    0 28px 55px rgba(60, 40, 15, 0.16),
+    0 12px 28px rgba(255, 159, 28, 0.15);
+}
+
+/* Image area */
+.news-img {
+  height: 175px !important;
+  background-size: cover !important;
+  background-position: center !important;
+  position: relative;
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: flex-start !important;
+  padding: 14px !important;
+  overflow: hidden;
+}
+
+.news-card:hover .news-img {
+  transform: scale(1.05);
+  transition: transform 0.55s ease;
+}
+
+/* Soft dark gradient so text/icon stays readable */
+.news-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(15, 12, 8, 0.6) 0%,
+    rgba(15, 12, 8, 0.2) 45%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Small elegant gold badge icon */
+.news-img i {
+  position: relative;
+  z-index: 2;
+  font-size: 1rem !important;
+  color: #1a1200 !important;
+  background: linear-gradient(135deg, #ffd166, #ff9f1c);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+/* Text */
+.news-card h4 {
+  padding: 18px 20px 6px !important;
+  color: #0f2a1f !important;
+  font-size: 1.12rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.35;
+  position: relative;
+  padding-bottom: 12px !important;
+}
+
+.news-card h4::after {
+  content: "";
+  display: block;
+  width: 38px;
+  height: 3px;
+  margin-top: 10px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #ff9f1c, #ffd166);
+  transition: width 0.35s ease;
+}
+
+.news-card:hover h4::after {
+  width: 72px;
+}
+
+.news-card p {
+  padding: 0 20px 22px !important;
+  color: #5c6b62 !important;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ========== RWANDAN CULTURE IMAGES ========== */
+/* Beautiful free images representing Rwanda culture, Intore, nature & flowers */
+
+/* 1. Business – Intore dancer in traditional attire */
+.news-card:nth-child(1) .news-img {
+  background-image: url('https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=700&q=80');
+}
+
+/* 2. Capital markets – Golden Rwandan landscape / hills with flowers */
+.news-card:nth-child(2) .news-img {
+  background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=80');
+}
+
+/* 3. Project management – Vibrant African flowers */
+.news-card:nth-child(3) .news-img {
+  background-image: url('https://images.unsplash.com/photo-1499002233927-81e1773b5d37?w=700&q=80');
+}
+
+/* 4. Supply chain – Tropical Rwandan flowers / hibiscus */
+.news-card:nth-child(4) .news-img {
+  background-image: url('https://images.unsplash.com/photo-1562690868-60bbe7293e94?w=700&q=80');
+}
+
+/* 5. Space – Beautiful blue sky over Rwandan hills */
+.news-card:nth-child(5) .news-img {
+  background-image: url('https://images.unsplash.com/photo-1468327768538-e0e2f2c2a5d0?w=700&q=80');
+}
+
+/* 6. Economics – Soft peach roses (beauty of Rwanda) */
+.news-card:nth-child(6) .news-img {
+  background-image: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80');
+}
+
+/* 7. RDB – Bright yellow flowers + Rwandan warmth */
+.news-card:nth-child(7) .news-img {
+  background-image: url('https://images.unsplash.com/photo-1508610048659-a06b669e3321?w=700&q=80');
+}
+
+/* 8. Ministries – Elegant white flowers */
+.news-card:nth-child(8) .news-img {
+  background-image: url('https://images.unsplash.com/photo-1462275646994-a4c7c0f0a7e0?w=700&q=80');
+}
+
+/* 9. Affiliates – Purple / royal flowers */
+.news-card:nth-child(9) .news-img {
+  background-image: url('https://images.unsplash.com/photo-1455659817273-f96807779a8a?w=700&q=80');
+}
+
+/* 10. Media – Vibrant red-orange African flowers */
+.news-card:nth-child(10) .news-img {
+  background-image: url('https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=700&q=80');
+}
+
+/* Button */
+.news .btn {
+  margin-top: 28px;
+  box-shadow: 0 6px 20px rgba(255, 159, 28, 0.35);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .news-img {
+    height: 150px !important;
+  }
+  .news h2 {
+    padding: 14px 50px !important;
+  }
+}
