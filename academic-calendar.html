@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Calendar | MBA Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+.ac-notice{background:linear-gradient(135deg,#0a2540,#13406e);color:#fff;border-left:6px solid #d4af37;border-radius:12px;padding:18px 22px;margin-bottom:25px;display:flex;gap:14px;align-items:center;box-shadow:0 4px 15px rgba(0,0,0,.08)}
+.ac-notice i{font-size:1.8rem;color:#d4af37}
+.ac-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:25px;align-items:start}
+@media(max-width:900px){.ac-grid{grid-template-columns:1fr}}
+.ac-card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 15px rgba(0,0,0,.06)}
+.ac-card h2{color:#0a2540;margin-bottom:15px;font-size:1.4rem}
+.cal-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.cal-top .nav-b{border:none;background:#eef2f7;color:#0a2540;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1rem}
+.cal-top .nav-b:hover{background:#d4af37}
+.cal-sel{display:flex;gap:8px;flex:1;justify-content:center}
+.cal-sel select{padding:8px 10px;border:1px solid #d5dde8;border-radius:8px;font-size:.95rem;color:#0a2540;background:#fff}
+.cal-week,.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.cal-week div{font-weight:700;color:#0a2540;font-size:.85rem;padding:6px 0;background:#eef2f7;border-radius:8px}
+.cal-days{margin-top:8px}
+.cal-d{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;cursor:pointer;position:relative;font-weight:600;color:#1e293b;background:#f8fafc;border:1px solid transparent;transition:.2s}
+.cal-d:hover{border-color:#d4af37;background:#fff8e1}
+.cal-d.out{opacity:.35}
+.cal-d.sun{color:#c0392b}
+.cal-d.today{background:#d4af37;color:#0a2540;box-shadow:0 2px 8px rgba(212,175,55,.5)}
+.cal-d.sel{background:#0a2540;color:#fff}
+.cal-d .dot{width:6px;height:6px;border-radius:50%;background:#25D366;position:absolute;bottom:7px}
+.cal-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap;gap:10px}
+.cal-legend{font-size:.82rem;color:#555;display:flex;gap:14px;flex-wrap:wrap}
+.cal-legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.lg-today::before{background:#d4af37}.lg-ev::before{background:#25D366}.lg-sel::before{background:#0a2540}
+.ac-btn{display:inline-block;background:#d4af37;color:#0a2540;padding:10px 22px;border-radius:30px;font-weight:600;border:none;cursor:pointer;text-decoration:none;font-size:.95rem}
+.ac-btn:hover{background:#e8c547}
+.ev-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.ev-form input{padding:10px;border:1px solid #d5dde8;border-radius:8px;font-size:.95rem;width:100%}
+.ev-form .full{grid-column:1/-1}
+.ev-item{display:flex;gap:12px;align-items:flex-start;border:1px solid #e3e9f1;border-radius:12px;padding:12px;margin-bottom:10px;background:#fcfdff}
+.ev-ico{width:44px;height:44px;border-radius:12px;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex:none}
+.ev-body{flex:1;min-width:0}
+.ev-body h4{color:#0a2540;margin:0 0 2px;word-wrap:break-word}
+.ev-body p{margin:0;color:#555;font-size:.9rem;word-wrap:break-word}
+.ev-act{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.wa-btn{background:#25D366;color:#fff;border:none;border-radius:20px;padding:6px 14px;font-size:.85rem;cursor:pointer;text-decoration:none;font-weight:600}
+.wa-btn:hover{background:#1ebe5b}
+.del-btn{background:#eef2f7;color:#555;border:none;border-radius:20px;padding:6px 12px;font-size:.85rem;cursor:pointer}
+.ev-empty{color:#777;font-size:.95rem;padding:8px 0}
+.ev-pin{border-color:#d4af37;background:#fff8e1}
+.ev-pin .ev-ico{background:#d4af37;color:#0a2540}
+</style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>MBA Portal</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <div class="dropdown">
+                    <a href="#">Departments <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="finance.html">MBA Finance</a>
+                        <a href="project-management.html">MBA Project Management</a>
+                        <a href="hrm.html">MBA HRM</a>
+                        <a href="procurement.html">MBA Procurement & SC</a>
+                        <a href="accounting.html">MBA Accounting</a>
+                        <a href="marketing.html">MBA Marketing</a>
+                    </div>
+                </div>
+                <a href="index.html#news">News</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="dept-header">
+        <div class="container">
+            <h1><i class="fas fa-calendar-alt"></i> Academic Calendar</h1>
+            <p>Calendar and events for the MBA programme</p>
+        </div>
+    </section>
+
+    <section class="dept-content">
+        <div class="container">
+
+            <div class="ac-notice">
+                <i class="fas fa-bullhorn"></i>
+                <div><strong>We are in the academic year 2026-2027, which started in September 2026.</strong></div>
+            </div>
+
+            <div class="ac-grid">
+
+                <div class="ac-card">
+                    <h2><i class="fas fa-calendar-alt"></i> Calendar</h2>
+                    <div class="cal-top">
+                        <button class="nav-b" id="prevM" aria-label="Previous month"><i class="fas fa-chevron-left"></i></button>
+                        <div class="cal-sel">
+                            <select id="selMonth" aria-label="Month"></select>
+                            <select id="selYear" aria-label="Year"></select>
+                        </div>
+                        <button class="nav-b" id="nextM" aria-label="Next month"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="cal-week" id="calWeek"></div>
+                    <div class="cal-days" id="calDays"></div>
+                    <div class="cal-foot">
+                        <div class="cal-legend"><span class="lg-today">Today</span><span class="lg-sel">Selected</span><span class="lg-ev">Event</span></div>
+                        <button class="ac-btn" id="todayBtn">Today</button>
+                    </div>
+                    <div class="cal-foot">
+                        <a class="ac-btn" href="TIME%20TABLE.pdf" target="_blank"><i class="fas fa-file-pdf"></i> Open timetable (PDF)</a>
+                    </div>
+                </div>
+
+                <div class="ac-card">
+                    <h2><i class="fab fa-whatsapp" style="color:#25D366;"></i> Events</h2>
+
+                    <div class="ev-item ev-pin">
+                        <div class="ev-ico"><i class="fas fa-graduation-cap"></i></div>
+                        <div class="ev-body">
+                            <h4>Academic year 2026-2027</h4>
+                            <p>Started in September 2026</p>
+                        </div>
+                    </div>
+
+                    <div class="ev-form">
+                        <input class="full" id="evTitle" type="text" placeholder="Event title" maxlength="80">
+                        <input id="evDate" type="date">
+                        <input id="evTime" type="time">
+                        <input class="full" id="evPlace" type="text" placeholder="Place (optional)" maxlength="80">
+                        <button class="ac-btn full" id="evAdd" style="grid-column:1/-1;"><i class="fas fa-plus"></i> Add event</button>
+                    </div>
+
+                    <h3 id="evHeading" style="color:#0a2540;margin-bottom:10px;font-size:1.05rem;">Events</h3>
+                    <div id="evList"></div>
+                    <p style="color:#888;font-size:.8rem;margin-top:10px;">Events you add are saved in your own browser. Use the WhatsApp button to share an event with others.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function(){
+        var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+        var DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+        var STORE="ulk_mba_events";
+        var events=[];
+        try{events=JSON.parse(localStorage.getItem(STORE)||"[]");}catch(e){events=[];}
+        function save(){try{localStorage.setItem(STORE,JSON.stringify(events));}catch(e){}}
+        var now=new Date();
+        var view={y:now.getFullYear(),m:now.getMonth()};
+        var selected=iso(now);
+        function pad(n){return n<10?"0"+n:""+n;}
+        function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+        function nice(s){var p=s.split("-");return parseInt(p[2],10)+" "+MONTHS[parseInt(p[1],10)-1]+" "+p[0];}
+
+        var selM=document.getElementById("selMonth"),selY=document.getElementById("selYear");
+        MONTHS.forEach(function(n,i){var o=document.createElement("option");o.value=i;o.textContent=n;selM.appendChild(o);});
+        for(var y=now.getFullYear()-5;y<=now.getFullYear()+10;y++){var o=document.createElement("option");o.value=y;o.textContent=y;selY.appendChild(o);}
+        var wk=document.getElementById("calWeek");
+        DAYS.forEach(function(d){var el=document.createElement("div");el.textContent=d;wk.appendChild(el);});
+
+        function hasEvent(s){return events.some(function(e){return e.date===s;});}
+
+        function drawCal(){
+            selM.value=view.m;selY.value=view.y;
+            var box=document.getElementById("calDays");box.innerHTML="";
+            var first=new Date(view.y,view.m,1);
+            var offset=(first.getDay()+6)%7;
+            var start=new Date(view.y,view.m,1-offset);
+            var todayS=iso(new Date());
+            for(var i=0;i<42;i++){
+                var d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);
+                var s=iso(d);
+                var c=document.createElement("div");
+                c.className="cal-d"+(d.getMonth()!==view.m?" out":"")+(d.getDay()===0?" sun":"")+(s===todayS?" today":"")+(s===selected?" sel":"");
+                c.textContent=d.getDate();
+                if(hasEvent(s)){var dot=document.createElement("span");dot.className="dot";c.appendChild(dot);}
+                (function(s,d){c.onclick=function(){selected=s;if(d.getMonth()!==view.m){view={y:d.getFullYear(),m:d.getMonth()};}document.getElementById("evDate").value=s;drawCal();drawEvents();};})(s,d);
+                box.appendChild(c);
+            }
+        }
+
+        function waText(e){
+            var t="\uD83D\uDCC5 Event: "+e.title+"\n\uD83D\uDDD3 Date: "+nice(e.date);
+            if(e.time)t+="\n\uD83D\uDD52 Time: "+e.time;
+            if(e.place)t+="\n\uD83D\uDCCD Place: "+e.place;
+            return t+"\n\nULK MBA Portal";
+        }
+
+        function drawEvents(){
+            var list=document.getElementById("evList");list.innerHTML="";
+            document.getElementById("evHeading").textContent="Events on "+nice(selected);
+            var todays=events.filter(function(e){return e.date===selected;});
+            if(!todays.length){var p=document.createElement("div");p.className="ev-empty";p.textContent="No event on this day. Pick a day on the calendar or add an event above.";list.appendChild(p);}
+            todays.forEach(function(e){
+                var it=document.createElement("div");it.className="ev-item";
+                var ic=document.createElement("div");ic.className="ev-ico";ic.innerHTML='<i class="fab fa-whatsapp"></i>';
+                var bd=document.createElement("div");bd.className="ev-body";
+                var h=document.createElement("h4");h.textContent=e.title;
+                var p=document.createElement("p");p.textContent=nice(e.date)+(e.time?" \u2022 "+e.time:"")+(e.place?" \u2022 "+e.place:"");
+                var act=document.createElement("div");act.className="ev-act";
+                var wa=document.createElement("a");wa.className="wa-btn";wa.target="_blank";wa.rel="noopener";
+                wa.href="https://wa.me/?text="+encodeURIComponent(waText(e));wa.innerHTML='<i class="fab fa-whatsapp"></i> Share on WhatsApp';
+                var del=document.createElement("button");del.className="del-btn";del.textContent="Delete";
+                del.onclick=function(){events=events.filter(function(x){return x.id!==e.id;});save();drawCal();drawEvents();};
+                act.appendChild(wa);act.appendChild(del);
+                bd.appendChild(h);bd.appendChild(p);bd.appendChild(act);
+                it.appendChild(ic);it.appendChild(bd);list.appendChild(it);
+            });
+        }
+
+        document.getElementById("prevM").onclick=function(){view.m--;if(view.m<0){view.m=11;view.y--;}drawCal();};
+        document.getElementById("nextM").onclick=function(){view.m++;if(view.m>11){view.m=0;view.y++;}drawCal();};
+        selM.onchange=function(){view.m=parseInt(selM.value,10);drawCal();};
+        selY.onchange=function(){view.y=parseInt(selY.value,10);drawCal();};
+        document.getElementById("todayBtn").onclick=function(){var t=new Date();view={y:t.getFullYear(),m:t.getMonth()};selected=iso(t);document.getElementById("evDate").value=selected;drawCal();drawEvents();};
+        document.getElementById("evAdd").onclick=function(){
+            var title=document.getElementById("evTitle").value.trim();
+            var date=document.getElementById("evDate").value||selected;
+            if(!title){document.getElementById("evTitle").focus();return;}
+            events.push({id:Date.now()+"_"+Math.random().toString(36).slice(2,7),title:title,date:date,time:document.getElementById("evTime").value,place:document.getElementById("evPlace").value.trim()});
+            save();
+            selected=date;var p=date.split("-");view={y:parseInt(p[0],10),m:parseInt(p[1],10)-1};
+            document.getElementById("evTitle").value="";document.getElementById("evTime").value="";document.getElementById("evPlace").value="";
+            drawCal();drawEvents();
+        };
+        document.getElementById("evDate").value=selected;
+        drawCal();drawEvents();
+    })();
+    </script>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="copyright">
+                © 2026 MBA Specialisations Portal. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    </body>
+</html>
