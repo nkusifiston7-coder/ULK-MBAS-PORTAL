@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MBA Specialisations Portal</title>
+<style>
+html,body{margin:0;height:100%;background:#0b1f3a}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+<iframe id="site" src="index.html" title="MBA Specialisations Portal"></iframe>
+<script>
+if(window.top!==window){location.replace('index.html');}
+var f=document.getElementById('site');
+f.addEventListener('load',function(){
+  try{
+    var d=f.contentDocument;
+    document.title=d.title||document.title;
+    d.querySelectorAll('a[href]').forEach(function(a){
+      if(a.host&&a.host!==location.host){a.target='_blank';a.rel='noopener'}
+    });
+  }catch(e){}
+});
+</script>
+<script src="ulk-calculator.js"></script>
+</body>
+</html>

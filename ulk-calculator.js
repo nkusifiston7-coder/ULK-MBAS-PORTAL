@@ -2,6 +2,7 @@
    Add this line before </body> on any page:  <script src="ulk-calculator.js"></script> */
 (function(){
   if(document.getElementById('rwc'))return;
+  try{if(window.top!==window&&window.top.document.getElementById('rwc'))return}catch(e){}
   function start(){
     var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap';document.head.appendChild(l);
     var s=document.createElement('style');
