@@ -84,6 +84,17 @@ body{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#fff;background:radial
 .tips ul{padding-left:18px;color:#d6e2f5;font-size:.9rem;line-height:1.75}
 .tips code{background:rgba(0,0,0,.35);padding:1px 6px;border-radius:5px;color:#fde9a8}
 @media(max-width:420px){.keys{gap:7px}.key{padding:12px 0;font-size:.95rem}.fn{font-size:.82rem}#res{font-size:1.9rem}}
+
+/* ---- embedded (home-page side panel) mode ---- */
+body.embed{background:#0b2545}
+body.embed .topbar{display:none}
+body.embed .wrap{display:block;max-width:none;padding:12px 12px 24px}
+body.embed .side .tips{display:none}
+body.embed .side{margin-top:16px}
+body.embed .calc{box-shadow:0 0 0 2px #d4af37}
+body.embed .key{padding:17px 0}
+body.embed .display{padding:18px 16px 14px}
+body.embed #res{font-size:2.5rem;min-height:56px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -219,6 +230,7 @@ body{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#fff;background:radial
 <script>
 (function(){
 "use strict";
+if(/[?&]embed/.test(location.search)||window.self!==window.top) document.body.classList.add("embed");
 var expr="", ans=0, deg=true, justEval=false, hist=[];
 var $expr=document.getElementById("expr"), $res=document.getElementById("res"), $ansL=document.getElementById("ansLbl"), $hist=document.getElementById("hist");
 

@@ -1,0 +1,26 @@
+<!-- ===== CALCULATOR SIDE PANEL (paste just before </body> of index.html) ===== -->
+<style>
+#calcTab{position:fixed;right:0;top:40%;z-index:9998;background:linear-gradient(#f6d985,#c9972e);color:#2a1a00;border:none;border-radius:14px 0 0 14px;padding:16px 10px;cursor:pointer;font:700 14px "Segoe UI",Arial,sans-serif;writing-mode:vertical-rl;letter-spacing:1.5px;box-shadow:-3px 4px 14px rgba(0,0,0,.35)}
+#calcTab:hover{filter:brightness(1.08)}
+#calcPanel{position:fixed;top:0;right:0;height:100vh;width:min(410px,100vw);z-index:9999;background:#0b2545;border-left:3px solid #d4af37;box-shadow:-10px 0 30px rgba(0,0,0,.45);transform:translateX(105%);transition:transform .35s ease;display:flex;flex-direction:column}
+#calcPanel.open{transform:translateX(0)}
+#calcPanel .cp-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#071a33;color:#fde9a8;font:700 15px "Segoe UI",Arial,sans-serif}
+#calcPanel .cp-close{background:#e11d48;color:#fff;border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:18px;line-height:1}
+#calcPanel iframe{flex:1;width:100%;border:0;background:#0b2545}
+@media(prefers-reduced-motion:reduce){#calcPanel{transition:none}}
+</style>
+<button id="calcTab" type="button" aria-label="Open scientific calculator">&#9670; CALCULATOR &#9670;</button>
+<div id="calcPanel" aria-hidden="true">
+  <div class="cp-head"><span>&#9670; Scientific Calculator</span><button class="cp-close" id="calcClose" type="button" aria-label="Close calculator">&times;</button></div>
+  <iframe id="calcFrame" title="Scientific calculator"></iframe>
+</div>
+<script>
+(function(){
+  var tab=document.getElementById("calcTab"),panel=document.getElementById("calcPanel"),frame=document.getElementById("calcFrame"),x=document.getElementById("calcClose");
+  function openP(){ if(!frame.getAttribute("src")) frame.setAttribute("src","calculator.html?embed=1"); panel.classList.add("open"); panel.setAttribute("aria-hidden","false"); tab.style.display="none"; }
+  function closeP(){ panel.classList.remove("open"); panel.setAttribute("aria-hidden","true"); tab.style.display=""; }
+  tab.addEventListener("click",openP); x.addEventListener("click",closeP);
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape" && panel.classList.contains("open") && document.activeElement===document.body) closeP(); });
+})();
+</script>
+<!-- ===== END CALCULATOR SIDE PANEL ===== -->
