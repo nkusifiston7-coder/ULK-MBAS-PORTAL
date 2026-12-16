@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MBA Specialisations Portal</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<header class="header">
+<div class="container">
+<div class="logo">
+<i class="fas fa-graduation-cap"></i>
+<span>MBA Portal</span>
+</div>
+<nav class="nav">
+<a href="index.html" class="active">Home</a>
+<div class="dropdown">
+<a href="#">Departments <i class="fas fa-chevron-down"></i></a>
+<div class="dropdown-content">
+<a href="finance.html">MBA Finance</a>
+<a href="project-management.html">MBA Project Management</a>
+<a href="hrm.html">MBA HRM</a>
+<a href="procurement.html">MBA Procurement &amp; SC</a>
+<a href="accounting.html">MBA Accounting</a>
+<a href="marketing.html">MBA Marketing</a>
+</div>
+</div>
+<a href="#news">News</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<!-- CLOCK -->
+<div id="clock">
+<div id="clock-date"></div>
+<div class="time" id="clock-time"></div>
+</div>
+
+<div class="search-box">
+<input type="text" placeholder="Search courses, lecturers...">
+<i class="fas fa-search"></i>
+</div>
+</div>
+</header>
+
+<section class="hero">
+<div class="container">
+<h1>MBA Specialisations Portal</h1>
+<p>Access course modules, timetables, lecturers and learning materials for all six specialisations</p>
+<a href="#departments" class="btn">Explore Departments</a>
+</div>
+</section>
+
+<section class="quick-links">
+
+<!-- ===== ANIMATED SCENE: Rwandan mountain gorilla + six specialisations ===== -->
+<div class="scene">
+
+  <div class="scene-head">
+    <span class="ribbon">Six Specialisations &bull; One Strong Community</span>
+  </div>
+
+  <!-- Virunga volcano mountains -->
+  <svg class="scene-mountains" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 300 L0 190 L120 120 L200 170 L330 70 L430 160 L560 100 L700 190 L820 90 L950 170 L1080 110 L1200 180 L1200 300 Z" fill="#0f5a43" opacity=".75"/>
+    <path d="M0 300 L0 230 L150 170 L260 220 L400 150 L540 230 L680 180 L820 240 L980 170 L1100 230 L1200 200 L1200 300 Z" fill="#0a3326"/>
+  </svg>
+
+  <div class="glow"></div>
+  <div class="mist mist-1"></div>
+  <div class="mist mist-2"></div>
+
+  <!-- floating sparks -->
+  <span class="spark" style="--x:8%;--y:20%;--d:0s"></span>
+  <span class="spark" style="--x:22%;--y:60%;--d:1.2s"></span>
+  <span class="spark" style="--x:35%;--y:30%;--d:2.1s"></span>
+  <span class="spark" style="--x:50%;--y:12%;--d:.6s"></span>
+  <span class="spark" style="--x:64%;--y:52%;--d:1.8s"></span>
+  <span class="spark" style="--x:78%;--y:24%;--d:2.7s"></span>
+  <span class="spark" style="--x:90%;--y:58%;--d:.9s"></span>
+  <span class="spark" style="--x:14%;--y:80%;--d:3.2s"></span>
+  <span class="spark" style="--x:86%;--y:82%;--d:2.4s"></span>
+
+  <!-- Mountain gorilla -->
+  <div class="gorilla-wrap">
+    <svg class="gorilla" viewBox="0 0 400 420" aria-label="Rwandan mountain gorilla" role="img">
+      <defs>
+        <radialGradient id="gFace" cx="50%" cy="40%" r="65%">
+          <stop offset="0" stop-color="#4d4d4d"/>
+          <stop offset="1" stop-color="#262626"/>
+        </radialGradient>
+        <linearGradient id="gFur" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#303030"/>
+          <stop offset="1" stop-color="#0c0c0c"/>
+        </linearGradient>
+      </defs>
+
+      <!-- shoulders and body -->
+      <g class="g-body">
+        <path d="M5 420 C 15 295, 90 245, 200 245 C 310 245, 385 295, 395 420 Z" fill="url(#gFur)" stroke="rgba(255,190,80,.45)" stroke-width="2"/>
+        <path d="M70 330 C 110 285, 160 272, 200 272 C 240 272, 290 285, 330 330 C 290 310, 240 300, 200 300 C 160 300, 110 310, 70 330 Z" fill="#8a8a8a" opacity=".28"/>
+        <ellipse cx="200" cy="360" rx="78" ry="46" fill="#161616"/>
+      </g>
+
+      <!-- head -->
+      <g class="g-head">
+        <ellipse cx="112" cy="188" rx="15" ry="23" fill="#1a1a1a"/>
+        <ellipse cx="288" cy="188" rx="15" ry="23" fill="#1a1a1a"/>
+        <path d="M200 38 C 138 38, 104 96, 107 168 C 110 234, 152 274, 200 274 C 248 274, 290 234, 293 168 C 296 96, 262 38, 200 38 Z" fill="url(#gFur)" stroke="rgba(255,190,80,.5)" stroke-width="2"/>
+        <ellipse cx="200" cy="64" rx="46" ry="30" fill="#161616"/>
+        <ellipse cx="200" cy="198" rx="63" ry="68" fill="url(#gFace)"/>
+        <ellipse cx="200" cy="240" rx="42" ry="26" fill="#343434" opacity=".75"/>
+        <!-- brow -->
+        <path d="M138 170 Q200 138 262 170 Q252 190 200 183 Q148 190 138 170 Z" fill="#111"/>
+        <!-- eyes -->
+        <g class="g-eye"><circle cx="170" cy="182" r="9" fill="#7a4d24"/><circle cx="170" cy="182" r="4.5" fill="#000"/><circle cx="172.5" cy="179.5" r="1.7" fill="#fff"/></g>
+        <g class="g-eye"><circle cx="230" cy="182" r="9" fill="#7a4d24"/><circle cx="230" cy="182" r="4.5" fill="#000"/><circle cx="232.5" cy="179.5" r="1.7" fill="#fff"/></g>
+        <!-- nose -->
+        <path d="M176 208 Q200 190 224 208 Q232 232 200 236 Q168 232 176 208 Z" fill="#1d1d1d"/>
+        <ellipse cx="190" cy="220" rx="5" ry="7" fill="#050505" transform="rotate(-12 190 220)"/>
+        <ellipse cx="210" cy="220" rx="5" ry="7" fill="#050505" transform="rotate(12 210 220)"/>
+        <!-- mouth -->
+        <path d="M168 250 Q200 266 232 250" stroke="#0b0b0b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- The six specialisations -->
+  <div class="badges">
+    <div class="badge b1"><i class="fas fa-tasks"></i><span>Project Management</span></div>
+    <div class="badge b2"><i class="fas fa-chart-line"></i><span>Finance</span></div>
+    <div class="badge b3"><i class="fas fa-calculator"></i><span>Accounting</span></div>
+    <div class="badge b4"><i class="fas fa-truck"></i><span>Procurement &amp; Supply Chain</span></div>
+    <div class="badge b5"><i class="fas fa-bullhorn"></i><span>Marketing</span></div>
+    <div class="badge b6"><i class="fas fa-users"></i><span>Human Resource Management</span></div>
+  </div>
+
+</div>
+<!-- ===== END SCENE ===== -->
+
+<div class="container">
+<h2>Quick Access</h2>
+<div class="icons-grid">
+<a href="ulk-main-portal.html" class="icon-card">
+<i class="fas fa-university"></i>
+<span>ULK Main Portal</span>
+</a>
+<a href="finance-fees.html" class="icon-card">
+<i class="fas fa-money-bill-wave"></i>
+<span>Finance &amp; Fees</span>
+</a>
+<a href="student-portal.html" class="icon-card">
+<i class="fas fa-user-graduate"></i>
+<span>Student Portal</span>
+</a>
+<a href="library.html" class="icon-card">
+<i class="fas fa-book"></i>
+<span>Library</span>
+</a>
+<a href="academic-calendar.html" class="icon-card">
+<i class="fas fa-calendar-alt"></i>
+<span>Academic Calendar</span>
+</a>
+<a href="contact.html" class="icon-card">
+<i class="fas fa-envelope"></i>
+<span>Contact Us</span>
+</a>
+</div>
+</div>
+</section>
+
+<section class="departments" id="departments">
+<div class="container">
+<h2>Our Six MBA Specialisations</h2>
+<div class="dept-grid">
+<a href="finance.html" class="dept-card">
+<i class="fas fa-chart-line"></i>
+<h3>MBA Finance</h3>
+<p>Financial management, investment &amp; banking</p>
+</a>
+<a href="project-management.html" class="dept-card">
+<i class="fas fa-tasks"></i>
+<h3>MBA Project Management</h3>
+<p>Planning, execution and project leadership</p>
+</a>
+<a href="hrm.html" class="dept-card">
+<i class="fas fa-users"></i>
+<h3>MBA HRM</h3>
+<p>Human resource and organisational development</p>
+</a>
+<a href="procurement.html" class="dept-card">
+<i class="fas fa-truck"></i>
+<h3>MBA Procurement &amp; SC</h3>
+<p>Supply chain and procurement excellence</p>
+</a>
+<a href="accounting.html" class="dept-card">
+<i class="fas fa-calculator"></i>
+<h3>MBA Accounting</h3>
+<p>Financial reporting and accounting systems</p>
+</a>
+<a href="marketing.html" class="dept-card">
+<i class="fas fa-bullhorn"></i>
+<h3>MBA Marketing</h3>
+<p>Strategic marketing and brand management</p>
+</a>
+</div>
+</div>
+</section>
+
+<section class="news" id="news">
+<div class="container">
+<h2>News &amp; Gallery</h2>
+<div class="news-grid">
+
+<a class="news-card" href="news.html#business" style="text-decoration:none;display:block;">
+<div class="news-img" style="height:110px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-newspaper" style="font-size:2.4rem;color:#d4af37;"></i></div>
+<h4>Business news websites</h4>
+<p>Global and regional business news</p>
+</a>
+
+<a class="news-card" href="news.html#capital" style="text-decoration:none;display:block;">
+<div class="news-img" style="height:110px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-chart-line" style="font-size:2.4rem;color:#d4af37;"></i></div>
+<h4>Capital markets</h4>
+<p>Stock exchanges, regulators and market news</p>
+</a>
+
+<a class="news-card" href="news.html#project" style="text-decoration:none;display:block;">
+<div class="news-img" style="height:110px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-tasks" style="font-size:2.4rem;color:#d4af37;"></i></div>
+<h4>Project management</h4>
+<p>Professional bodies and project news</p>
+</a>
+
+<a class="news-card" href="news.html#supply" style="text-decoration:none;display:block;">
+<div class="news-img" style="height:110px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-truck" style="font-size:2.4rem;color:#d4af37;"></i></div>
+<h4>Supply chain &amp; procurement</h4>
+<p>Logistics, procurement and supply chain news</p>
+</a>
+
+<a class="news-card" href="news.html#space" style="text-decoration:none;display:block;">
+<div class="news-img" style="height:110px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-rocket" style="font-size:2.4rem;color:#d4af37;"></i></div>
+<h4>Space business</h4>
+<p>Space industry and the Rwanda Space Agency</p>
+</a>
+
+<a class="news-card" href="news.html#economics" style="text-decoration:none;display:block;">
+<div class="news-img" style="height:110px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-coins" style="font-size:2.4rem;color:#d4af37;"></i></div>
+<h4>Economics</h4>
+<p>Economic research, data and analysis</p>
+</a>
+
+<a class="news-card" href="news.html#rdb" style="text-decoration:none;display:block;">
+<div class="news-img" style="height:110px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-building" style="font-size:2.4rem;color:#d4af37;"></i></div>
+<h4>Rwanda Development Board (RDB)</h4>
+<p>Investment, business registration and news</p>
+</a>
+
+<a class="news-card" href="news.html#ministries" style="text-decoration:none;display:block;">
+<div class="news-img" style="height:110px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-landmark" style="font-size:2.4rem;color:#d4af37;"></i></div>
+<h4>Rwandan ministries</h4>
+<p>Government ministries (from the official government portal)</p>
+</a>
+
+<a class="news-card" href="news.html#affiliates" style="text-decoration:none;display:block;">
+<div class="news-img" style="height:110px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-university" style="font-size:2.4rem;color:#d4af37;"></i></div>
+<h4>Affiliated agencies &amp; regulators</h4>
+<p>Institutions linked to the ministries</p>
+</a>
+
+<a class="news-card" href="news.html#media" style="text-decoration:none;display:block;">
+<div class="news-img" style="height:110px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-broadcast-tower" style="font-size:2.4rem;color:#d4af37;"></i></div>
+<h4>Rwandan news &amp; public media (including RBA)</h4>
+<p>Public broadcaster and national news outlets</p>
+</a>
+
+</div>
+<p style="text-align:center;margin-top:30px;"><a class="btn" href="news.html"><i class="fas fa-newspaper"></i> See all news sources</a></p>
+</div>
+</section>
+
+<footer class="footer" id="contact">
+<div class="container">
+<div class="footer-grid">
+<div>
+<h3>MBA Portal</h3>
+<p>Official portal for MBA specialisations. Access modules, materials and academic information.</p>
+</div>
+<div>
+<h4>Quick Links</h4>
+<a href="https://www.ulk.ac.rw" target="_blank">ULK Website</a>
+<a href="student-portal.html">Student Portal</a>
+<a href="library.html">Library</a>
+</div>
+<div>
+<h4>Contact</h4>
+<p><i class="fas fa-envelope"></i> info@ulk.ac.rw</p>
+<p><i class="fas fa-phone"></i> +250 788 304 086</p>
+</div>
+</div>
+<div class="copyright">
+© 2026 MBA Specialisations Portal. All rights reserved.
+</div>
+</div>
+</footer>
+
+<!-- CLOCK SCRIPT (Rwanda time) -->
+<script>
+  function updateClock() {
+    var now = new Date();
+    var tz = { timeZone: 'Africa/Kigali' };
+    document.getElementById('clock-time').textContent =
+      now.toLocaleTimeString('en-GB', tz);
+    document.getElementById('clock-date').textContent =
+      now.toLocaleDateString('en-GB', {
+        timeZone: 'Africa/Kigali',
+        weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'
+      });
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+</script>
+
+<!-- SCROLL REVEAL: cards fade in as you scroll -->
+<script>
+  (function () {
+    var items = document.querySelectorAll('.icon-card, .dept-card, .news-card, .footer-grid > div');
+    if (!('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('js');
+    items.forEach(function (el, i) {
+      el.classList.add('reveal');
+      el.style.transitionDelay = (i % 6) * 0.08 + 's';
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        el.classList.add('in');
+        io.unobserve(el);
+        // after the animation, remove helper classes so hover effects work normally
+        setTimeout(function () {
+          el.classList.remove('reveal', 'in');
+          el.style.transitionDelay = '';
+        }, 1100);
+      });
+    }, { threshold: 0.15 });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+
+<!-- ===== CALCULATOR SIDE PANEL (paste just before </body> of index.html) ===== -->
+<style>
+#calcTab{position:fixed;right:0;top:40%;z-index:9998;background:linear-gradient(#f6d985,#c9972e);color:#2a1a00;border:none;border-radius:14px 0 0 14px;padding:16px 10px;cursor:pointer;font:700 14px "Segoe UI",Arial,sans-serif;writing-mode:vertical-rl;letter-spacing:1.5px;box-shadow:-3px 4px 14px rgba(0,0,0,.35)}
+#calcTab:hover{filter:brightness(1.08)}
+#calcPanel{position:fixed;top:0;right:0;height:100vh;width:min(410px,100vw);z-index:9999;background:#0b2545;border-left:3px solid #d4af37;box-shadow:-10px 0 30px rgba(0,0,0,.45);transform:translateX(105%);transition:transform .35s ease;display:flex;flex-direction:column}
+#calcPanel.open{transform:translateX(0)}
+#calcPanel .cp-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#071a33;color:#fde9a8;font:700 15px "Segoe UI",Arial,sans-serif}
+#calcPanel .cp-close{background:#e11d48;color:#fff;border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:18px;line-height:1}
+#calcPanel iframe{flex:1;width:100%;border:0;background:#0b2545}
+@media(prefers-reduced-motion:reduce){#calcPanel{transition:none}}
+</style>
+<button id="calcTab" type="button" aria-label="Open scientific calculator">&#9670; CALCULATOR &#9670;</button>
+<div id="calcPanel" aria-hidden="true">
+  <div class="cp-head"><span>&#9670; Scientific Calculator</span><button class="cp-close" id="calcClose" type="button" aria-label="Close calculator">&times;</button></div>
+  <iframe id="calcFrame" title="Scientific calculator"></iframe>
+</div>
+<script>
+(function(){
+  var tab=document.getElementById("calcTab"),panel=document.getElementById("calcPanel"),frame=document.getElementById("calcFrame"),x=document.getElementById("calcClose");
+  function openP(){ if(!frame.getAttribute("src")) frame.setAttribute("src","calculator.html?embed=1"); panel.classList.add("open"); panel.setAttribute("aria-hidden","false"); tab.style.display="none"; }
+  function closeP(){ panel.classList.remove("open"); panel.setAttribute("aria-hidden","true"); tab.style.display=""; }
+  tab.addEventListener("click",openP); x.addEventListener("click",closeP);
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape" && panel.classList.contains("open") && document.activeElement===document.body) closeP(); });
+})();
+</script>
+<!-- ===== END CALCULATOR SIDE PANEL ===== -->
+
+<!-- ===== LEFT SIDE PANELS: LEARNING GAMES + SCHOLARSHIPS (pair with the calculator on the right) ===== -->
+<style>
+#leftTabs{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:9998;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.sidetab{background:linear-gradient(#f6d985,#c9972e);color:#2a1a00;border:none;border-radius:0 14px 14px 0;padding:14px 9px;cursor:pointer;font:700 13px "Segoe UI",Arial,sans-serif;writing-mode:vertical-rl;letter-spacing:1.4px;box-shadow:3px 4px 14px rgba(0,0,0,.35)}
+.sidetab:hover{filter:brightness(1.08)}
+@media(max-height:620px){.sidetab{font-size:11px;padding:10px 7px;letter-spacing:1px}}
+.sidepanel{position:fixed;top:0;left:0;height:100vh;width:min(410px,100vw);z-index:9999;background:#0b2545;border-right:3px solid #d4af37;box-shadow:10px 0 30px rgba(0,0,0,.45);transform:translateX(-105%);transition:transform .35s ease,visibility 0s .35s;visibility:hidden;display:flex;flex-direction:column;font-family:"Segoe UI",Arial,sans-serif;color:#fff}
+.sidepanel.open{transform:translateX(0);visibility:visible;transition:transform .35s ease}
+.sidepanel .gm-band{flex:none;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%23b5381f'/%3E%3Cpath d='M14 1 27 14 14 27 1 14Z' fill='%23111'/%3E%3Cpath d='M14 6 22 14 14 22 6 14Z' fill='%23f6ead2'/%3E%3Cpath d='M14 10 18 14 14 18 10 14Z' fill='%23b5381f'/%3E%3C/svg%3E") center/28px 28px repeat-x}
+.sidepanel .gm-head{flex:none;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#071a33;color:#fde9a8;font-weight:700;font-size:15px}
+.sidepanel .gm-head small{display:block;font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#d4af37;margin-top:2px}
+.sidepanel .gm-close{background:#e11d48;color:#fff;border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:18px;line-height:1}
+.sidepanel .gm-body{flex:1;overflow-y:auto;padding:12px;display:grid;gap:8px;align-content:start}
+.sidepanel .gm-cat{background:#102f57;border-radius:12px;border-left:4px solid var(--c);overflow:hidden}
+.sidepanel summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 12px 12px 10px;font-weight:600;font-size:14.5px}
+.sidepanel summary::-webkit-details-marker{display:none}
+.sidepanel .gm-ic{flex:none;width:28px;height:28px;border-radius:50%;background:var(--c);color:#16110e;display:grid;place-items:center;font-size:13px}
+.sidepanel .gm-t{flex:1}
+.sidepanel .gm-k{flex:none;font-size:11px;color:#fde9a8;opacity:.8}
+.sidepanel .gm-ar{flex:none;width:9px;height:9px;border-right:2px solid #fde9a8;border-bottom:2px solid #fde9a8;transform:rotate(45deg);transition:transform .2s;margin:0 4px 3px 2px}
+.sidepanel details[open] .gm-ar{transform:rotate(-135deg);margin-bottom:-3px}
+.sidepanel ul{list-style:none;margin:0;padding:0 8px 8px}
+.sidepanel li a{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:9px;text-decoration:none;color:#fff;border-top:1px solid rgba(255,255,255,.08)}
+.sidepanel li:first-child a{border-top:0}
+.sidepanel li a:hover{background:rgba(212,175,55,.15)}
+.sidepanel li a:hover b{color:#f6d985}
+.sidepanel .li-t{flex:1;min-width:0}
+.sidepanel li a b{display:block;font-size:14px;font-weight:600}
+.sidepanel li a small{display:block;font-size:11.5px;color:#cbd8ea;margin-top:2px;overflow-wrap:anywhere}
+.sidepanel li a small i{font-style:normal;color:#f6d985}
+.sidepanel .sc-n{flex:none;min-width:24px;height:24px;border-radius:50%;background:rgba(212,175,55,.2);color:#f6d985;font-size:11px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.sidepanel .sc-notes{display:grid;gap:8px;margin-top:4px}
+.sidepanel .sc-notes h4{margin:6px 2px 0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#d4af37}
+.sidepanel .sc-notes p{margin:0;padding:10px 12px;border-radius:10px;background:#102f57;font-size:13px;line-height:1.45;color:#e6eefb}
+.sidepanel .sc-notes p.sc-warn{background:rgba(225,29,72,.16);border-left:3px solid #e11d48;color:#fff}
+.sidepanel summary:focus-visible,.sidepanel li a:focus-visible,.sidepanel .gm-close:focus-visible,.sidetab:focus-visible{outline:3px solid #d4af37;outline-offset:-2px}
+@media(prefers-reduced-motion:reduce){.sidepanel,.sidepanel .gm-ar{transition:none}}
+</style>
+
+<div id="leftTabs">
+  <button id="gamesTab" class="sidetab" type="button" aria-label="Open learning games" aria-expanded="false" aria-controls="gamesPanel">&#9670; LEARNING GAMES &#9670;</button>
+  <button id="schTab" class="sidetab" type="button" aria-label="Open scholarships" aria-expanded="false" aria-controls="schPanel">&#9670; SCHOLARSHIPS &#9670;</button>
+</div>
+
+<div id="gamesPanel" class="sidepanel" role="dialog" aria-label="Learning games by specialisation" aria-hidden="true">
+  <div class="gm-band" aria-hidden="true"></div>
+  <div class="gm-head"><div>&#9670; Learning Games<small>Practise your course modules</small></div><button class="gm-close" type="button" aria-label="Close learning games">&times;</button></div>
+  <div class="gm-body">
+    <details class="gm-cat" style="--c:#1e8a4c" open><summary><span class="gm-ic"><i class="fas fa-tasks"></i></span><span class="gm-t">Project Management</span><span class="gm-k">5 games</span><span class="gm-ar"></span></summary><ul><li><a href="https://www.sdstudio.ch/simultrain" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>SimulTrain</b><small>sdstudio.ch</small></span></a></li><li><a href="https://www.agile42.com/en/kanban-pizza-game" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>Kanban Pizza Game</b><small>agile42.com &middot; <i>Free materials</i></small></span></a></li><li><a href="https://www.scrumcasestudies.com/scrum-lego-game/" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>Scrum Lego Game</b><small>scrumcasestudies.com</small></span></a></li><li><a href="https://vorstella.com/phoenix-project-simulation/" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>The Phoenix Project Game</b><small>vorstella.com</small></span></a></li><li><a href="https://mitsloan.mit.edu/teaching-resources-online/planning-ecosystem-platform-competition" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>MIT Platform Wars</b><small>mitsloan.mit.edu</small></span></a></li></ul></details>
+    <details class="gm-cat" style="--c:#f2b705"><summary><span class="gm-ic"><i class="fas fa-chart-line"></i></span><span class="gm-t">Finance</span><span class="gm-k">5 games</span><span class="gm-ar"></span></summary><ul><li><a href="https://www.richdad.com/products/cashflow-classic" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>Cashflow (Rich Dad)</b><small>richdad.com &middot; <i>Free online version</i></small></span></a></li><li><a href="https://www.investopedia.com/simulator/" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>Investopedia Stock Simulator</b><small>investopedia.com</small></span></a></li><li><a href="https://www.wallstreetsurvivor.com/" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>Wall Street Survivor</b><small>wallstreetsurvivor.com</small></span></a></li><li><a href="https://store.playmaverick.com/monopoly" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>Monopoly</b><small>store.playmaverick.com &middot; <i>Or in app stores</i></small></span></a></li><li><a href="https://www.goldsimulations.com/" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>Beat the Market</b><small>goldsimulations.com</small></span></a></li></ul></details>
+    <details class="gm-cat" style="--c:#2a78c8"><summary><span class="gm-ic"><i class="fas fa-users"></i></span><span class="gm-t">Human Resource Management</span><span class="gm-k">4 games</span><span class="gm-ar"></span></summary><ul><li><a href="https://www.belbin.com/" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>Belbin Team Roles card game</b><small>belbin.com</small></span></a></li><li><a href="https://www.capsim.com/" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>HR simulations by Capsim</b><small>capsim.com</small></span></a></li><li><a href="https://www.hrtraininggames.com/" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>The Great Game of HR / HRSG training games</b><small>hrtraininggames.com &middot; <i>Search by name</i></small></span></a></li><li><a href="https://forio.com/simulate/" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>Forio HR Simulations</b><small>forio.com</small></span></a></li></ul></details>
+    <details class="gm-cat" style="--c:#d4562f"><summary><span class="gm-ic"><i class="fas fa-bullhorn"></i></span><span class="gm-t">Marketing</span><span class="gm-k">5 games</span><span class="gm-ar"></span></summary><ul><li><a href="https://markstrat.com/" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>Markstrat</b><small>markstrat.com</small></span></a></li><li><a href="https://www.mheducation.com/" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>The Marketing Game (Mason &amp; Perreault)</b><small>mheducation.com &middot; <i>Via the publisher</i></small></span></a></li><li><a href="https://www.simbound.com/" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>Simbound</b><small>simbound.com</small></span></a></li><li><a href="https://store.steampowered.com/app/346200/Mad_Games_Tycoon/" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>Mad Games Tycoon</b><small>store.steampowered.com</small></span></a></li><li><a href="https://hbswk.hbs.edu/Pages/browse.aspx?HBID=KM" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>HBR Marketing Simulations</b><small>hbswk.hbs.edu</small></span></a></li></ul></details>
+    <details class="gm-cat" style="--c:#e5d3ad"><summary><span class="gm-ic"><i class="fas fa-truck"></i></span><span class="gm-t">Procurement &amp; Supply Chain Management</span><span class="gm-k">5 games</span><span class="gm-ar"></span></summary><ul><li><a href="https://beergame.opexanalytics.com/" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>The Beer Game (MIT)</b><small>beergame.opexanalytics.com &middot; <i>Free</i></small></span></a></li><li><a href="https://responsive.net/little.html" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>Littlefield Technologies</b><small>responsive.net</small></span></a></li><li><a href="https://www.thefreshconnection.com/" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>The Fresh Connection</b><small>thefreshconnection.com</small></span></a></li><li><a href="https://store.steampowered.com/app/1066780/Transport_Fever_2/" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>Transport Fever 2</b><small>store.steampowered.com</small></span></a></li><li><a href="https://store.steampowered.com/app/916440/Anno_1800/" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>Anno 1800</b><small>store.steampowered.com</small></span></a></li></ul></details>
+    <details class="gm-cat" style="--c:#8bc34a"><summary><span class="gm-ic"><i class="fas fa-calculator"></i></span><span class="gm-t">Accounting</span><span class="gm-k">5 games</span><span class="gm-ar"></span></summary><ul><li><a href="https://www.richdad.com/products/cashflow-kids" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>Cashflow for Kids</b><small>richdad.com</small></span></a></li><li><a href="https://www.interpretive.com/products/bizcafe" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>BizCafe</b><small>interpretive.com</small></span></a></li><li><a href="https://www.capsim.com/" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>Airline simulation (Capsim)</b><small>capsim.com</small></span></a></li><li><a href="https://monopoly.hasbro.com/" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>Monopoly (with journal entries)</b><small>monopoly.hasbro.com &middot; <i>Use the standard game</i></small></span></a></li><li><a href="https://www.educationaldiscoverysystems.com/" target="_blank" rel="noopener noreferrer"><span class="li-t"><b>The Accounting Game</b><small>educationaldiscoverysystems.com &middot; <i>Book and resources</i></small></span></a></li></ul></details>
+  </div>
+  <div class="gm-band" aria-hidden="true"></div>
+</div>
+
+<div id="schPanel" class="sidepanel" role="dialog" aria-label="Scholarships" aria-hidden="true">
+  <div class="gm-band" aria-hidden="true"></div>
+  <div class="gm-head"><div>&#9670; Scholarships<small>Funding for your studies</small></div><button class="gm-close" type="button" aria-label="Close scholarships">&times;</button></div>
+  <div class="gm-body">
+    <details class="gm-cat" style="--c:#1e8a4c" open><summary><span class="gm-ic"><i class="fas fa-landmark"></i></span><span class="gm-t">Government &amp; Bilateral Programs</span><span class="gm-k">12</span><span class="gm-ar"></span></summary><ul><li><a href="https://mastercardfdn.org/all/scholars-program/" target="_blank" rel="noopener noreferrer"><span class="sc-n">1</span><span class="li-t"><b>Mastercard Foundation Scholars Program</b><small>mastercardfdn.org</small></span></a></li><li><a href="https://www.chevening.org" target="_blank" rel="noopener noreferrer"><span class="sc-n">2</span><span class="li-t"><b>Chevening Scholarships (UK)</b><small>chevening.org</small></span></a></li><li><a href="https://cscuk.fcdo.gov.uk" target="_blank" rel="noopener noreferrer"><span class="sc-n">3</span><span class="li-t"><b>Commonwealth Scholarships (UK)</b><small>cscuk.fcdo.gov.uk</small></span></a></li><li><a href="https://www.daad.de/en/study-and-research-in-germany/scholarships/" target="_blank" rel="noopener noreferrer"><span class="sc-n">4</span><span class="li-t"><b>DAAD (Germany)</b><small>daad.de</small></span></a></li><li><a href="https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en" target="_blank" rel="noopener noreferrer"><span class="sc-n">5</span><span class="li-t"><b>Erasmus Mundus Joint Masters (EU)</b><small>eacea.ec.europa.eu</small></span></a></li><li><a href="https://www.dfat.gov.au/people-to-people/australia-awards" target="_blank" rel="noopener noreferrer"><span class="sc-n">6</span><span class="li-t"><b>Australia Awards Scholarships</b><small>dfat.gov.au</small></span></a></li><li><a href="https://www.campuschina.org" target="_blank" rel="noopener noreferrer"><span class="sc-n">7</span><span class="li-t"><b>Chinese Government Scholarships (CSC)</b><small>campuschina.org</small></span></a></li><li><a href="https://si.se/en/apply/scholarships/" target="_blank" rel="noopener noreferrer"><span class="sc-n">8</span><span class="li-t"><b>Swedish Institute Scholarships</b><small>si.se</small></span></a></li><li><a href="https://www.isdb.org/scholarships" target="_blank" rel="noopener noreferrer"><span class="sc-n">9</span><span class="li-t"><b>Islamic Development Bank (IsDB) Scholarships</b><small>isdb.org</small></span></a></li><li><a href="https://www.studyinjapan.go.jp/en/" target="_blank" rel="noopener noreferrer"><span class="sc-n">10</span><span class="li-t"><b>MEXT / Study in Japan (JICA)</b><small>studyinjapan.go.jp</small></span></a></li><li><a href="https://www.studyinnl.org/finances/nl-scholarship" target="_blank" rel="noopener noreferrer"><span class="sc-n">11</span><span class="li-t"><b>Orange Knowledge Programme (Netherlands)</b><small>studyinnl.org</small></span></a></li><li><a href="https://foreign.fulbrightonline.org" target="_blank" rel="noopener noreferrer"><span class="sc-n">12</span><span class="li-t"><b>Fulbright Foreign Student Program (US)</b><small>foreign.fulbrightonline.org</small></span></a></li></ul></details>
+    <details class="gm-cat" style="--c:#f2b705"><summary><span class="gm-ic"><i class="fas fa-university"></i></span><span class="gm-t">University-Based Scholarships</span><span class="gm-k">10</span><span class="gm-ar"></span></summary><ul><li><a href="https://ur.ac.rw" target="_blank" rel="noopener noreferrer"><span class="sc-n">13</span><span class="li-t"><b>University of Rwanda – Scholarships</b><small>ur.ac.rw</small></span></a></li><li><a href="https://aercafrica.org" target="_blank" rel="noopener noreferrer"><span class="sc-n">14</span><span class="li-t"><b>African Economic Research Consortium (AERC)</b><small>aercafrica.org</small></span></a></li><li><a href="https://www.sun.ac.za/english/financial-planning/bursaries-loans" target="_blank" rel="noopener noreferrer"><span class="sc-n">15</span><span class="li-t"><b>Stellenbosch University Postgraduate Funding</b><small>sun.ac.za</small></span></a></li><li><a href="https://www.uct.ac.za/students/fees-funding" target="_blank" rel="noopener noreferrer"><span class="sc-n">16</span><span class="li-t"><b>University of Cape Town Funding</b><small>uct.ac.za</small></span></a></li><li><a href="https://www.up.ac.za/postgraduate-funding" target="_blank" rel="noopener noreferrer"><span class="sc-n">17</span><span class="li-t"><b>University of Pretoria Postgraduate Funding</b><small>up.ac.za</small></span></a></li><li><a href="https://www.carnegie.org" target="_blank" rel="noopener noreferrer"><span class="sc-n">18</span><span class="li-t"><b>Carnegie Corporation of New York</b><small>carnegie.org</small></span></a></li><li><a href="https://www.mandelarhodes.org" target="_blank" rel="noopener noreferrer"><span class="sc-n">19</span><span class="li-t"><b>Mandela Rhodes Scholarship</b><small>mandelarhodes.org</small></span></a></li><li><a href="https://alueducation.com" target="_blank" rel="noopener noreferrer"><span class="sc-n">20</span><span class="li-t"><b>African Leadership University (ALU)</b><small>alueducation.com</small></span></a></li><li><a href="https://www.insead.edu/admissions/mba/fees-financial-aid/scholarships" target="_blank" rel="noopener noreferrer"><span class="sc-n">21</span><span class="li-t"><b>INSEAD Africa Scholarships (MBA)</b><small>insead.edu</small></span></a></li><li><a href="https://www.sbs.ox.ac.uk/programmes/mbas/fees-funding-and-scholarships" target="_blank" rel="noopener noreferrer"><span class="sc-n">22</span><span class="li-t"><b>Saïd Business School, Oxford (Africa/Flame MBA Scholarships)</b><small>sbs.ox.ac.uk</small></span></a></li></ul></details>
+    <details class="gm-cat" style="--c:#2a78c8"><summary><span class="gm-ic"><i class="fas fa-search"></i></span><span class="gm-t">Scholarship Databases (search &amp; apply)</span><span class="gm-k">5</span><span class="gm-ar"></span></summary><ul><li><a href="https://www.scholarshipportal.com" target="_blank" rel="noopener noreferrer"><span class="sc-n">23</span><span class="li-t"><b>Scholarship Portal</b><small>scholarshipportal.com</small></span></a></li><li><a href="https://www.afterschoolafrica.com" target="_blank" rel="noopener noreferrer"><span class="sc-n">24</span><span class="li-t"><b>After School Africa</b><small>afterschoolafrica.com</small></span></a></li><li><a href="https://opportunitydesk.org" target="_blank" rel="noopener noreferrer"><span class="sc-n">25</span><span class="li-t"><b>Opportunity Desk</b><small>opportunitydesk.org</small></span></a></li><li><a href="https://scholarship-positions.com" target="_blank" rel="noopener noreferrer"><span class="sc-n">26</span><span class="li-t"><b>Scholarship Positions</b><small>scholarship-positions.com</small></span></a></li><li><a href="https://scholarships360.org" target="_blank" rel="noopener noreferrer"><span class="sc-n">27</span><span class="li-t"><b>Scholarships 360</b><small>scholarships360.org</small></span></a></li></ul></details>
+    <div class="sc-notes">
+      <h4>Notes</h4>
+      <p>For PhD funding, always check each university&rsquo;s graduate school page directly, since most PhD positions in business/finance are funded through research assistantships.</p>
+      <p>For fintech and MBA, school-specific scholarships (like INSEAD, Oxford Sa&iuml;d, or ALU above) are often the most generous.</p>
+      <p class="sc-warn"><b>Be careful:</b> genuine scholarships never charge application fees &mdash; be cautious of any site asking for payment to &ldquo;secure&rdquo; a scholarship.</p>
+    </div>
+  </div>
+  <div class="gm-band" aria-hidden="true"></div>
+</div>
+
+<script>
+(function(){
+  var wrap=document.getElementById("leftTabs");
+  var items=[
+    {tab:document.getElementById("gamesTab"),panel:document.getElementById("gamesPanel")},
+    {tab:document.getElementById("schTab"),panel:document.getElementById("schPanel")}
+  ];
+  function show(it,on){
+    it.panel.classList.toggle("open",on);
+    it.panel.setAttribute("aria-hidden",on?"false":"true");
+    it.tab.setAttribute("aria-expanded",on?"true":"false");
+  }
+  function openIt(it){
+    items.forEach(function(o){ if(o!==it) show(o,false); });
+    show(it,true); wrap.style.display="none";
+    it.panel.querySelector(".gm-close").focus();
+  }
+  function closeIt(it){ show(it,false); wrap.style.display=""; it.tab.focus(); }
+  items.forEach(function(it){
+    it.tab.addEventListener("click",function(){ openIt(it); });
+    it.panel.querySelector(".gm-close").addEventListener("click",function(){ closeIt(it); });
+    it.panel.addEventListener("keydown",function(e){ if(e.key==="Escape") closeIt(it); });
+    var cats=it.panel.querySelectorAll(".gm-cat");
+    cats.forEach(function(d){ d.addEventListener("toggle",function(){ if(d.open) cats.forEach(function(o){ if(o!==d) o.open=false; }); }); });
+  });
+})();
+</script>
+<!-- ===== END LEFT SIDE PANELS ===== -->
+
+</body>
+</html>
