@@ -376,5 +376,61 @@
 </script>
 <!-- ===== END CALCULATOR SIDE PANEL ===== -->
 
+<!-- ===== LEARNING GAMES SIDE PANEL (left side, pairs with the calculator) ===== -->
+<style>
+#gamesTab{position:fixed;left:0;top:40%;z-index:9998;background:linear-gradient(#f6d985,#c9972e);color:#2a1a00;border:none;border-radius:0 14px 14px 0;padding:16px 10px;cursor:pointer;font:700 14px "Segoe UI",Arial,sans-serif;writing-mode:vertical-rl;letter-spacing:1.5px;box-shadow:3px 4px 14px rgba(0,0,0,.35)}
+#gamesTab:hover{filter:brightness(1.08)}
+#gamesPanel{position:fixed;top:0;left:0;height:100vh;width:min(410px,100vw);z-index:9999;background:#0b2545;border-right:3px solid #d4af37;box-shadow:10px 0 30px rgba(0,0,0,.45);transform:translateX(-105%);transition:transform .35s ease,visibility 0s .35s;visibility:hidden;display:flex;flex-direction:column;font-family:"Segoe UI",Arial,sans-serif;color:#fff}
+#gamesPanel.open{transform:translateX(0);visibility:visible;transition:transform .35s ease}
+#gamesPanel .gm-band{flex:none;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%23b5381f'/%3E%3Cpath d='M14 1 27 14 14 27 1 14Z' fill='%23111'/%3E%3Cpath d='M14 6 22 14 14 22 6 14Z' fill='%23f6ead2'/%3E%3Cpath d='M14 10 18 14 14 18 10 14Z' fill='%23b5381f'/%3E%3C/svg%3E") center/28px 28px repeat-x}
+#gamesPanel .gm-head{flex:none;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#071a33;color:#fde9a8;font-weight:700;font-size:15px}
+#gamesPanel .gm-head small{display:block;font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#d4af37;margin-top:2px}
+#gamesPanel .gm-close{background:#e11d48;color:#fff;border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:18px;line-height:1}
+#gamesPanel .gm-body{flex:1;overflow-y:auto;padding:12px;display:grid;gap:8px;align-content:start}
+#gamesPanel .gm-cat{background:#102f57;border-radius:12px;border-left:4px solid var(--c);overflow:hidden}
+#gamesPanel summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 12px 12px 10px;font-weight:600;font-size:14.5px}
+#gamesPanel summary::-webkit-details-marker{display:none}
+#gamesPanel .gm-ic{flex:none;width:28px;height:28px;border-radius:50%;background:var(--c);color:#16110e;display:grid;place-items:center;font-size:13px}
+#gamesPanel .gm-t{flex:1}
+#gamesPanel .gm-k{flex:none;font-size:11px;color:#fde9a8;opacity:.8}
+#gamesPanel .gm-ar{flex:none;width:9px;height:9px;border-right:2px solid #fde9a8;border-bottom:2px solid #fde9a8;transform:rotate(45deg);transition:transform .2s;margin:0 4px 3px 2px}
+#gamesPanel details[open] .gm-ar{transform:rotate(-135deg);margin-bottom:-3px}
+#gamesPanel ul{list-style:none;margin:0;padding:0 8px 8px}
+#gamesPanel li a{display:block;padding:9px 10px;border-radius:9px;text-decoration:none;color:#fff;border-top:1px solid rgba(255,255,255,.08)}
+#gamesPanel li:first-child a{border-top:0}
+#gamesPanel li a:hover{background:rgba(212,175,55,.15)}
+#gamesPanel li a:hover b{color:#f6d985}
+#gamesPanel li a b{display:block;font-size:14px;font-weight:600}
+#gamesPanel li a small{display:block;font-size:11.5px;color:#cbd8ea;margin-top:2px}
+#gamesPanel li a small i{font-style:normal;color:#f6d985}
+#gamesPanel summary:focus-visible,#gamesPanel li a:focus-visible,#gamesPanel .gm-close:focus-visible,#gamesTab:focus-visible{outline:3px solid #d4af37;outline-offset:-2px}
+@media(prefers-reduced-motion:reduce){#gamesPanel,#gamesPanel .gm-ar{transition:none}}
+</style>
+<button id="gamesTab" type="button" aria-label="Open learning games" aria-expanded="false" aria-controls="gamesPanel">&#9670; LEARNING GAMES &#9670;</button>
+<div id="gamesPanel" role="dialog" aria-label="Learning games by specialisation" aria-hidden="true">
+  <div class="gm-band" aria-hidden="true"></div>
+  <div class="gm-head"><div>&#9670; Learning Games<small>Practise your course modules</small></div><button class="gm-close" id="gamesClose" type="button" aria-label="Close learning games">&times;</button></div>
+  <div class="gm-body" id="gamesBody">
+    <details class="gm-cat" style="--c:#1e8a4c" open><summary><span class="gm-ic"><i class="fas fa-tasks"></i></span><span class="gm-t">Project Management</span><span class="gm-k">5 games</span><span class="gm-ar"></span></summary><ul><li><a href="https://www.sdstudio.ch/simultrain" target="_blank" rel="noopener noreferrer"><b>SimulTrain</b><small>sdstudio.ch</small></a></li><li><a href="https://www.agile42.com/en/kanban-pizza-game" target="_blank" rel="noopener noreferrer"><b>Kanban Pizza Game</b><small>agile42.com &middot; <i>Free materials</i></small></a></li><li><a href="https://www.scrumcasestudies.com/scrum-lego-game/" target="_blank" rel="noopener noreferrer"><b>Scrum Lego Game</b><small>scrumcasestudies.com</small></a></li><li><a href="https://vorstella.com/phoenix-project-simulation/" target="_blank" rel="noopener noreferrer"><b>The Phoenix Project Game</b><small>vorstella.com</small></a></li><li><a href="https://mitsloan.mit.edu/teaching-resources-online/planning-ecosystem-platform-competition" target="_blank" rel="noopener noreferrer"><b>MIT Platform Wars</b><small>mitsloan.mit.edu</small></a></li></ul></details>
+    <details class="gm-cat" style="--c:#f2b705"><summary><span class="gm-ic"><i class="fas fa-chart-line"></i></span><span class="gm-t">Finance</span><span class="gm-k">5 games</span><span class="gm-ar"></span></summary><ul><li><a href="https://www.richdad.com/products/cashflow-classic" target="_blank" rel="noopener noreferrer"><b>Cashflow (Rich Dad)</b><small>richdad.com &middot; <i>Free online version</i></small></a></li><li><a href="https://www.investopedia.com/simulator/" target="_blank" rel="noopener noreferrer"><b>Investopedia Stock Simulator</b><small>investopedia.com</small></a></li><li><a href="https://www.wallstreetsurvivor.com/" target="_blank" rel="noopener noreferrer"><b>Wall Street Survivor</b><small>wallstreetsurvivor.com</small></a></li><li><a href="https://store.playmaverick.com/monopoly" target="_blank" rel="noopener noreferrer"><b>Monopoly</b><small>store.playmaverick.com &middot; <i>Or in app stores</i></small></a></li><li><a href="https://www.goldsimulations.com/" target="_blank" rel="noopener noreferrer"><b>Beat the Market</b><small>goldsimulations.com</small></a></li></ul></details>
+    <details class="gm-cat" style="--c:#2a78c8"><summary><span class="gm-ic"><i class="fas fa-users"></i></span><span class="gm-t">Human Resource Management</span><span class="gm-k">4 games</span><span class="gm-ar"></span></summary><ul><li><a href="https://www.belbin.com/" target="_blank" rel="noopener noreferrer"><b>Belbin Team Roles card game</b><small>belbin.com</small></a></li><li><a href="https://www.capsim.com/" target="_blank" rel="noopener noreferrer"><b>HR simulations by Capsim</b><small>capsim.com</small></a></li><li><a href="https://www.hrtraininggames.com/" target="_blank" rel="noopener noreferrer"><b>The Great Game of HR / HRSG training games</b><small>hrtraininggames.com &middot; <i>Search by name</i></small></a></li><li><a href="https://forio.com/simulate/" target="_blank" rel="noopener noreferrer"><b>Forio HR Simulations</b><small>forio.com</small></a></li></ul></details>
+    <details class="gm-cat" style="--c:#d4562f"><summary><span class="gm-ic"><i class="fas fa-bullhorn"></i></span><span class="gm-t">Marketing</span><span class="gm-k">5 games</span><span class="gm-ar"></span></summary><ul><li><a href="https://markstrat.com/" target="_blank" rel="noopener noreferrer"><b>Markstrat</b><small>markstrat.com</small></a></li><li><a href="https://www.mheducation.com/" target="_blank" rel="noopener noreferrer"><b>The Marketing Game (Mason &amp; Perreault)</b><small>mheducation.com &middot; <i>Via the publisher</i></small></a></li><li><a href="https://www.simbound.com/" target="_blank" rel="noopener noreferrer"><b>Simbound</b><small>simbound.com</small></a></li><li><a href="https://store.steampowered.com/app/346200/Mad_Games_Tycoon/" target="_blank" rel="noopener noreferrer"><b>Mad Games Tycoon</b><small>store.steampowered.com</small></a></li><li><a href="https://hbswk.hbs.edu/Pages/browse.aspx?HBID=KM" target="_blank" rel="noopener noreferrer"><b>HBR Marketing Simulations</b><small>hbswk.hbs.edu</small></a></li></ul></details>
+    <details class="gm-cat" style="--c:#e5d3ad"><summary><span class="gm-ic"><i class="fas fa-truck"></i></span><span class="gm-t">Procurement &amp; Supply Chain Management</span><span class="gm-k">5 games</span><span class="gm-ar"></span></summary><ul><li><a href="https://beergame.opexanalytics.com/" target="_blank" rel="noopener noreferrer"><b>The Beer Game (MIT)</b><small>beergame.opexanalytics.com &middot; <i>Free</i></small></a></li><li><a href="https://responsive.net/little.html" target="_blank" rel="noopener noreferrer"><b>Littlefield Technologies</b><small>responsive.net</small></a></li><li><a href="https://www.thefreshconnection.com/" target="_blank" rel="noopener noreferrer"><b>The Fresh Connection</b><small>thefreshconnection.com</small></a></li><li><a href="https://store.steampowered.com/app/1066780/Transport_Fever_2/" target="_blank" rel="noopener noreferrer"><b>Transport Fever 2</b><small>store.steampowered.com</small></a></li><li><a href="https://store.steampowered.com/app/916440/Anno_1800/" target="_blank" rel="noopener noreferrer"><b>Anno 1800</b><small>store.steampowered.com</small></a></li></ul></details>
+    <details class="gm-cat" style="--c:#8bc34a"><summary><span class="gm-ic"><i class="fas fa-calculator"></i></span><span class="gm-t">Accounting</span><span class="gm-k">5 games</span><span class="gm-ar"></span></summary><ul><li><a href="https://www.richdad.com/products/cashflow-kids" target="_blank" rel="noopener noreferrer"><b>Cashflow for Kids</b><small>richdad.com</small></a></li><li><a href="https://www.interpretive.com/products/bizcafe" target="_blank" rel="noopener noreferrer"><b>BizCafe</b><small>interpretive.com</small></a></li><li><a href="https://www.capsim.com/" target="_blank" rel="noopener noreferrer"><b>Airline simulation (Capsim)</b><small>capsim.com</small></a></li><li><a href="https://monopoly.hasbro.com/" target="_blank" rel="noopener noreferrer"><b>Monopoly (with journal entries)</b><small>monopoly.hasbro.com &middot; <i>Use the standard game</i></small></a></li><li><a href="https://www.educationaldiscoverysystems.com/" target="_blank" rel="noopener noreferrer"><b>The Accounting Game</b><small>educationaldiscoverysystems.com &middot; <i>Book and resources</i></small></a></li></ul></details>
+  </div>
+  <div class="gm-band" aria-hidden="true"></div>
+</div>
+<script>
+(function(){
+  var tab=document.getElementById("gamesTab"),panel=document.getElementById("gamesPanel"),x=document.getElementById("gamesClose"),cats=document.querySelectorAll("#gamesPanel .gm-cat");
+  function openG(){ panel.classList.add("open"); panel.setAttribute("aria-hidden","false"); tab.setAttribute("aria-expanded","true"); tab.style.display="none"; x.focus(); }
+  function closeG(){ panel.classList.remove("open"); panel.setAttribute("aria-hidden","true"); tab.setAttribute("aria-expanded","false"); tab.style.display=""; tab.focus(); }
+  tab.addEventListener("click",openG); x.addEventListener("click",closeG);
+  panel.addEventListener("keydown",function(e){ if(e.key==="Escape") closeG(); });
+  cats.forEach(function(d){ d.addEventListener("toggle",function(){ if(d.open) cats.forEach(function(o){ if(o!==d) o.open=false; }); }); });
+})();
+</script>
+<!-- ===== END LEARNING GAMES SIDE PANEL ===== -->
+
 </body>
 </html>
