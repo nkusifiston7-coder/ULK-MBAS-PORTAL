@@ -1,28 +1,407 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scientific Calculator | ULK MBA Portal</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scientific Calculator | MBA Portal</title>
+<meta name="description" content="Free scientific calculator for MBA students: trigonometry, logarithms, powers, roots, factorials, degrees and radians.">
 <style>
-body{margin:0;min-height:100vh;font-family:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;background:linear-gradient(135deg,#0b1f3a 0%,#0f3d2e 55%,#156b4a 100%)}
-header{background:#0c3b26;padding:18px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-header b{font-size:1.4rem;color:#fff}
-header a{color:#f7a21b;text-decoration:none;font-weight:600}
-main{max-width:640px;margin:60px auto;padding:0 24px}
-main h1{font-size:2rem;margin:0 0 8px}
-main p{color:#cfe3d8;line-height:1.6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#fff;background:radial-gradient(1200px 600px at 50% -10%,#1d4f8f 0%,#0b2545 55%,#071a33 100%) fixed;min-height:100vh}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;background:rgba(7,26,51,.75);backdrop-filter:blur(6px);border-bottom:1px solid rgba(212,175,55,.35)}
+.topbar a{color:#f3d27a;text-decoration:none;font-weight:600}
+.topbar a:hover{text-decoration:underline}
+.topbar strong{letter-spacing:.3px}
+.wrap{max-width:980px;margin:0 auto;padding:30px 16px 50px;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:26px;align-items:start;justify-content:center}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,430px)}}
+
+/* ---------- calculator body ---------- */
+.calc{position:relative;border-radius:30px;padding:20px 18px 18px;overflow:hidden;
+  background:linear-gradient(160deg,#17315c 0%,#0d1f3f 60%,#0a1730 100%);
+  box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 2px #d4af37,0 0 0 6px rgba(212,175,55,.18)}
+/* diamond (argyle) lattice */
+.calc::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+   repeating-linear-gradient(45deg,rgba(212,175,55,.13) 0 1px,transparent 1px 26px),
+   repeating-linear-gradient(-45deg,rgba(212,175,55,.13) 0 1px,transparent 1px 26px);}
+.calc>*{position:relative;z-index:1}
+.flower{position:absolute!important;z-index:0!important;pointer-events:none}
+.f-tl{width:92px;height:92px;left:-26px;top:-26px;transform:rotate(12deg)}
+.f-tr{width:74px;height:74px;right:-20px;top:-20px;transform:rotate(-20deg)}
+.title{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 14px;font-weight:700;letter-spacing:.6px;color:#fde9a8;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.title svg{width:30px;height:24px;flex:none;filter:drop-shadow(0 2px 4px rgba(120,200,255,.5))}
+.title span{font-size:1.02rem;text-align:center}
+
+/* display */
+.display{border-radius:18px;padding:14px 16px 12px;margin-bottom:12px;
+  background:linear-gradient(180deg,#0a1226,#111d38);
+  border:2px solid transparent;background-clip:padding-box;position:relative;
+  box-shadow:inset 0 3px 10px rgba(0,0,0,.65),0 0 0 2px #d4af37,0 0 14px rgba(212,175,55,.25)}
+.display .gem{position:absolute;width:10px;height:10px;background:linear-gradient(135deg,#fde9a8,#d4af37);transform:rotate(45deg);top:-6px;left:50%;margin-left:-5px;box-shadow:0 0 8px rgba(253,233,168,.8)}
+.modes{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:.78rem;color:#9fb6d9}
+.pill{display:inline-flex;background:#0b1a33;border:1px solid #2b4673;border-radius:20px;overflow:hidden}
+.pill button{border:none;background:transparent;color:#9fb6d9;padding:4px 12px;font-size:.74rem;font-weight:700;cursor:pointer;letter-spacing:.5px}
+.pill button.on{background:linear-gradient(#f3d27a,#c9972e);color:#2a1a00}
+#expr{min-height:26px;font-size:1.05rem;color:#9fb6d9;text-align:right;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+#expr::-webkit-scrollbar{display:none}
+#res{font-size:2.25rem;font-weight:600;text-align:right;overflow-x:auto;white-space:nowrap;min-height:48px;scrollbar-width:none;color:#fff;transition:color .15s}
+#res::-webkit-scrollbar{display:none}
+#res.prev{color:#6f87ad}
+#res.err{color:#fb7185;font-size:1.5rem;line-height:48px}
+
+/* keys */
+.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.key{border:none;border-radius:14px;padding:13px 0;font-size:1.02rem;font-weight:600;cursor:pointer;color:#fff;font-family:inherit;
+  box-shadow:0 3px 0 rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .06s,filter .15s,box-shadow .06s;user-select:none;touch-action:manipulation}
+.key:hover{filter:brightness(1.12)}
+.key:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.28)}
+.key:focus-visible{outline:2px solid #fde9a8;outline-offset:2px}
+.fn{background:linear-gradient(#35568f,#243f70);color:#d6e6ff;font-size:.9rem}
+.num{background:linear-gradient(#fffaf3,#f8dce9);color:#3b1d36;font-size:1.15rem}
+.op{background:linear-gradient(#f6d985,#c9972e);color:#2a1a00;font-size:1.2rem}
+.clr{background:linear-gradient(#fb7185,#d61f4a);color:#fff}
+.eq{background:linear-gradient(135deg,#f472b6,#fbbf24);color:#2a0f26;font-size:1.35rem}
+.w2{grid-column:span 2}
+.foot{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px;opacity:.95}
+.foot svg.fl{width:34px;height:34px}
+.foot svg.gm{width:24px;height:19px}
+.dots{display:flex;gap:5px;align-items:center}
+.dots i{width:6px;height:6px;background:#d4af37;transform:rotate(45deg);display:block}
+
+/* side panel */
+.side{display:flex;flex-direction:column;gap:18px}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(212,175,55,.35);border-radius:20px;padding:18px 20px;backdrop-filter:blur(4px)}
+.card h2{font-size:1.05rem;color:#fde9a8;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h2::before{content:"";width:9px;height:9px;background:#d4af37;transform:rotate(45deg);display:inline-block}
+#hist{list-style:none;max-height:260px;overflow:auto}
+#hist li{padding:9px 10px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed rgba(255,255,255,.12);font-size:.92rem}
+#hist li:hover{background:rgba(255,255,255,.08)}
+#hist li small{color:#9fb6d9;word-break:break-all}
+#hist li b{color:#fde9a8;white-space:nowrap}
+.empty{color:#8fa6cc;font-size:.9rem}
+.linkbtn{background:none;border:none;color:#f3d27a;cursor:pointer;font-size:.82rem;margin-top:8px;text-decoration:underline}
+.tips ul{padding-left:18px;color:#d6e2f5;font-size:.9rem;line-height:1.75}
+.tips code{background:rgba(0,0,0,.35);padding:1px 6px;border-radius:5px;color:#fde9a8}
+@media(max-width:420px){.keys{gap:7px}.key{padding:12px 0;font-size:.95rem}.fn{font-size:.82rem}#res{font-size:1.9rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><b>MBA Portal</b><a href="index.html">&larr; Back to home</a></header>
-<main>
-<h1>Scientific Calculator</h1>
-<p>Use the calculator on the right for your MBA coursework: quantitative methods, finance, statistics and more. Use the DEG/RAD switch for angles, and the 2nd key for inverse functions.</p>
-</main>
-<script src="ulk-calculator.js"></script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="flower" viewBox="0 0 100 100">
+      <g fill="#f9a8d4"><ellipse cx="50" cy="26" rx="11.5" ry="25" transform="rotate(0 50 50)"/><ellipse cx="50" cy="26" rx="11.5" ry="25" transform="rotate(45 50 50)"/><ellipse cx="50" cy="26" rx="11.5" ry="25" transform="rotate(90 50 50)"/><ellipse cx="50" cy="26" rx="11.5" ry="25" transform="rotate(135 50 50)"/><ellipse cx="50" cy="26" rx="11.5" ry="25" transform="rotate(180 50 50)"/><ellipse cx="50" cy="26" rx="11.5" ry="25" transform="rotate(225 50 50)"/><ellipse cx="50" cy="26" rx="11.5" ry="25" transform="rotate(270 50 50)"/><ellipse cx="50" cy="26" rx="11.5" ry="25" transform="rotate(315 50 50)"/></g>
+      <g fill="#fce7f3"><ellipse cx="50" cy="31" rx="7" ry="17" transform="rotate(22.5 50 50)"/><ellipse cx="50" cy="31" rx="7" ry="17" transform="rotate(67.5 50 50)"/><ellipse cx="50" cy="31" rx="7" ry="17" transform="rotate(112.5 50 50)"/><ellipse cx="50" cy="31" rx="7" ry="17" transform="rotate(157.5 50 50)"/><ellipse cx="50" cy="31" rx="7" ry="17" transform="rotate(202.5 50 50)"/><ellipse cx="50" cy="31" rx="7" ry="17" transform="rotate(247.5 50 50)"/><ellipse cx="50" cy="31" rx="7" ry="17" transform="rotate(292.5 50 50)"/><ellipse cx="50" cy="31" rx="7" ry="17" transform="rotate(337.5 50 50)"/></g>
+      <circle cx="50" cy="50" r="13" fill="#fbbf24"/><circle cx="50" cy="50" r="7.5" fill="#f59e0b"/>
+      <circle cx="50" cy="50" r="13" fill="none" stroke="#fff7d6" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="gem" viewBox="0 0 100 80">
+      <polygon points="20,5 50,5 35,30" fill="#e0f6ff"/>
+      <polygon points="50,5 80,5 65,30" fill="#c6ecff"/>
+      <polygon points="35,30 50,5 65,30" fill="#ffffff"/>
+      <polygon points="0,30 20,5 35,30" fill="#9fd8f5"/>
+      <polygon points="65,30 80,5 100,30" fill="#86c9ee"/>
+      <polygon points="0,30 35,30 50,78" fill="#6bb6e0"/>
+      <polygon points="35,30 65,30 50,78" fill="#a9dcf7"/>
+      <polygon points="65,30 100,30 50,78" fill="#4f9fcf"/>
+      <polygon points="20,5 80,5 100,30 50,78 0,30" fill="none" stroke="#e8f7ff" stroke-width="2" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="topbar">
+  <a href="index.html">&larr; Back to MBA Portal</a>
+  <strong>Scientific Calculator</strong>
+</div>
+
+<div class="wrap">
+
+  <!-- ================= CALCULATOR ================= -->
+  <div class="calc" id="calc">
+    <svg class="flower f-tl"><use href="#flower"/></svg>
+    <svg class="flower f-tr"><use href="#flower"/></svg>
+
+    <div class="title"><svg><use href="#gem"/></svg><span>Scientific Calculator</span><svg><use href="#gem"/></svg></div>
+
+    <div class="display">
+      <span class="gem"></span>
+      <div class="modes">
+        <div class="pill" role="group" aria-label="Angle mode">
+          <button id="degB" class="on" type="button">DEG</button>
+          <button id="radB" type="button">RAD</button>
+        </div>
+        <span id="ansLbl">Ans = 0</span>
+      </div>
+      <div id="expr" aria-live="polite"></div>
+      <div id="res" aria-live="polite">0</div>
+    </div>
+
+    <div class="keys" id="keys">
+      <button class="key fn" data-in="sin(">sin</button>
+      <button class="key fn" data-in="cos(">cos</button>
+      <button class="key fn" data-in="tan(">tan</button>
+      <button class="key fn" data-in="ln(">ln</button>
+      <button class="key fn" data-in="log(">log</button>
+
+      <button class="key fn" data-in="asin(">sin&#8315;&sup1;</button>
+      <button class="key fn" data-in="acos(">cos&#8315;&sup1;</button>
+      <button class="key fn" data-in="atan(">tan&#8315;&sup1;</button>
+      <button class="key fn" data-in="&radic;(">&radic;</button>
+      <button class="key fn" data-in="^2">x&sup2;</button>
+
+      <button class="key fn" data-in="^">x&#696;</button>
+      <button class="key fn" data-in="^(-1)">1/x</button>
+      <button class="key fn" data-in="!">n!</button>
+      <button class="key fn" data-in="&pi;">&pi;</button>
+      <button class="key fn" data-in="e">e</button>
+
+      <button class="key fn" data-in="(">(</button>
+      <button class="key fn" data-in=")">)</button>
+      <button class="key fn" data-in="%">%</button>
+      <button class="key fn" data-in="Ans">Ans</button>
+      <button class="key clr" data-act="del" aria-label="Delete">&#9003;</button>
+
+      <button class="key num" data-in="7">7</button>
+      <button class="key num" data-in="8">8</button>
+      <button class="key num" data-in="9">9</button>
+      <button class="key op" data-in="&divide;">&divide;</button>
+      <button class="key clr" data-act="ac">AC</button>
+
+      <button class="key num" data-in="4">4</button>
+      <button class="key num" data-in="5">5</button>
+      <button class="key num" data-in="6">6</button>
+      <button class="key op" data-in="&times;">&times;</button>
+      <button class="key fn" data-act="neg">&plusmn;</button>
+
+      <button class="key num" data-in="1">1</button>
+      <button class="key num" data-in="2">2</button>
+      <button class="key num" data-in="3">3</button>
+      <button class="key op" data-in="&minus;">&minus;</button>
+      <button class="key fn" data-in="10^">10<sup>x</sup></button>
+
+      <button class="key num w2" data-in="0">0</button>
+      <button class="key num" data-in=".">.</button>
+      <button class="key op" data-in="+">+</button>
+      <button class="key eq" data-act="eq">=</button>
+    </div>
+
+    <div class="foot">
+      <svg class="fl"><use href="#flower"/></svg>
+      <div class="dots"><i></i><i></i><i></i></div>
+      <svg class="gm"><use href="#gem"/></svg>
+      <div class="dots"><i></i><i></i><i></i></div>
+      <svg class="fl"><use href="#flower"/></svg>
+    </div>
+  </div>
+
+  <!-- ================= SIDE PANEL ================= -->
+  <div class="side">
+    <div class="card">
+      <h2>History</h2>
+      <ul id="hist"><li class="empty" style="cursor:default;border:none">Your calculations will appear here.</li></ul>
+      <button class="linkbtn" id="clearHist" type="button">Clear history</button>
+    </div>
+    <div class="card tips">
+      <h2>How to use</h2>
+      <ul>
+        <li>Use the buttons or your keyboard: digits, <code>+ - * / ^ ( ) ! %</code>, <code>Enter</code> to calculate, <code>Backspace</code> to delete, <code>Esc</code> to clear.</li>
+        <li>Choose <b>DEG</b> or <b>RAD</b> for sin, cos and tan. Example: <code>sin(30)</code> = 0.5 in DEG.</li>
+        <li><b>Ans</b> brings back your last result. Tap a history line to reuse it.</li>
+        <li>Multiplication can be omitted: <code>2&pi;</code> or <code>3(4+1)</code>.</li>
+        <li>Useful for finance: powers for compound interest, e.g. <code>1000&times;(1+0.08)^5</code>, and <code>ln</code> for continuous growth.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
 <script>
-(function(){var t=setInterval(function(){var r=document.getElementById('rwc');if(r){r.setAttribute('data-open','true');clearInterval(t)}},50)})();
+(function(){
+"use strict";
+var expr="", ans=0, deg=true, justEval=false, hist=[];
+var $expr=document.getElementById("expr"), $res=document.getElementById("res"), $ansL=document.getElementById("ansLbl"), $hist=document.getElementById("hist");
+
+/* ---------- safe expression parser (no eval) ---------- */
+function fmt(x){
+  if(!isFinite(x)) throw new Error("Math error");
+  var s=parseFloat(x.toPrecision(12));
+  if(s!==0 && (Math.abs(s)>=1e12 || Math.abs(s)<1e-6)) return s.toExponential();
+  return String(s);
+}
+function fact(n){
+  if(n<0 || Math.floor(n)!==n || n>170) throw new Error("Math error");
+  var r=1; for(var i=2;i<=n;i++) r*=i; return r;
+}
+function evaluate(src, isDeg, lastAns){
+  var s=src.replace(/\u00d7/g,"*").replace(/\u00f7/g,"/").replace(/\u2212/g,"-").replace(/\u03c0/g,"pi").replace(/\u221a/g,"sqrt");
+  var tokens=[], i=0, m;
+  while(i<s.length){
+    var c=s[i];
+    if(c===" "){i++;continue;}
+    if(/[0-9.]/.test(c)){ m=/^(\d+\.?\d*|\.\d+)/.exec(s.slice(i)); if(!m) throw new Error("Syntax"); tokens.push({t:"n",v:parseFloat(m[0])}); i+=m[0].length; continue; }
+    if(/[a-zA-Z]/.test(c)){ m=/^[a-zA-Z]+/.exec(s.slice(i)); tokens.push({t:"id",v:m[0]}); i+=m[0].length; continue; }
+    if("+-*/^()!%".indexOf(c)>-1){ tokens.push({t:"op",v:c}); i++; continue; }
+    throw new Error("Syntax");
+  }
+  var p=0;
+  function peek(){return tokens[p];}
+  function isOp(v){var k=tokens[p]; return k && k.t==="op" && k.v===v;}
+  function rad(x){return isDeg? x*Math.PI/180 : x;}
+  function deg2(x){return isDeg? x*180/Math.PI : x;}
+  function clean(x){return Math.abs(x)<1e-14?0:x;}
+  var FUN={
+    sin:function(x){return clean(Math.sin(rad(x)));},
+    cos:function(x){return clean(Math.cos(rad(x)));},
+    tan:function(x){ if(Math.abs(Math.cos(rad(x)))<1e-14) throw new Error("Undefined"); return clean(Math.tan(rad(x)));},
+    asin:function(x){ if(x<-1||x>1) throw new Error("Math error"); return deg2(Math.asin(x));},
+    acos:function(x){ if(x<-1||x>1) throw new Error("Math error"); return deg2(Math.acos(x));},
+    atan:function(x){return deg2(Math.atan(x));},
+    ln:function(x){ if(x<=0) throw new Error("Math error"); return Math.log(x);},
+    log:function(x){ if(x<=0) throw new Error("Math error"); return clean(Math.log10(x));},
+    sqrt:function(x){ if(x<0) throw new Error("Math error"); return Math.sqrt(x);},
+    abs:Math.abs
+  };
+  function parseExpr(){
+    var v=parseTerm();
+    while(isOp("+")||isOp("-")){ var o=tokens[p++].v; var r=parseTerm(); v=(o==="+")?v+r:v-r; }
+    return v;
+  }
+  function startsFactor(){ var k=tokens[p]; return k && (k.t==="n"||k.t==="id"||(k.t==="op"&&k.v==="(")); }
+  function parseTerm(){
+    var v=parseUnary();
+    for(;;){
+      if(isOp("*")){p++; v=v*parseUnary();}
+      else if(isOp("/")){p++; var d=parseUnary(); if(d===0) throw new Error("Cannot divide by zero"); v=v/d;}
+      else if(startsFactor()){ v=v*parsePower(); }
+      else break;
+    }
+    return v;
+  }
+  function parseUnary(){
+    if(isOp("-")){p++; return -parseUnary();}
+    if(isOp("+")){p++; return parseUnary();}
+    return parsePower();
+  }
+  function parsePower(){
+    var b=parsePostfix();
+    if(isOp("^")){ p++; var e=parseUnary(); var r=Math.pow(b,e); if(isNaN(r)) throw new Error("Math error"); return r; }
+    return b;
+  }
+  function parsePostfix(){
+    var v=parsePrimary();
+    while(isOp("!")||isOp("%")){ var o=tokens[p++].v; v=(o==="!")?fact(v):v/100; }
+    return v;
+  }
+  function parsePrimary(){
+    var k=tokens[p++];
+    if(!k) throw new Error("Syntax");
+    if(k.t==="n") return k.v;
+    if(k.t==="op" && k.v==="("){ var v=parseExpr(); if(!isOp(")")) throw new Error("Syntax"); p++; return v; }
+    if(k.t==="id"){
+      var id=k.v.toLowerCase();
+      if(id==="pi") return Math.PI;
+      if(id==="e") return Math.E;
+      if(id==="ans") return lastAns;
+      if(FUN[id]){ if(!isOp("(")) throw new Error("Syntax"); p++; var a=parseExpr(); if(!isOp(")")) throw new Error("Syntax"); p++; return FUN[id](a); }
+    }
+    throw new Error("Syntax");
+  }
+  /* allow missing closing brackets: add them */
+  var open=0; tokens.forEach(function(t){ if(t.t==="op"){ if(t.v==="(") open++; if(t.v===")") open--; } });
+  for(var q=0;q<open;q++) tokens.push({t:"op",v:")"});
+  if(!tokens.length) throw new Error("Syntax");
+  var out=parseExpr();
+  if(p<tokens.length) throw new Error("Syntax");
+  return fmt(out);
+}
+
+/* ---------- UI ---------- */
+function show(){
+  $expr.textContent=expr;
+  $ansL.textContent="Ans = "+fmt(ans);
+}
+function preview(){
+  $res.className="";
+  if(!expr){ $res.textContent="0"; return; }
+  try{ $res.textContent=evaluate(expr,deg,ans); $res.className="prev"; }
+  catch(e){ $res.textContent=""; }
+}
+function insert(t){
+  if(justEval){
+    if(/^[+\u2212\u00d7\u00f7^!%]|^\^/.test(t)) expr=toExpr(String(ans)); else expr="";
+    justEval=false;
+  }
+  expr+=t; show(); preview();
+}
+function toExpr(str){ return str.replace(/e\+?(-?\d+)$/,"\u00d710^($1)").replace(/^-/,"\u2212"); }
+function del(){
+  if(justEval){ expr=""; justEval=false; show(); preview(); return; }
+  var m=expr.match(/(asin\(|acos\(|atan\(|sin\(|cos\(|tan\(|ln\(|log\(|\u221a\(|Ans)$/);
+  expr = m ? expr.slice(0,-m[0].length) : expr.slice(0,-1);
+  show(); preview();
+}
+function ac(){ expr=""; justEval=false; show(); preview(); }
+function neg(){
+  if(!expr){ expr="\u2212"; }
+  else if(/^\u2212\(.*\)$/.test(expr)) expr=expr.slice(2,-1);
+  else expr="\u2212("+expr+")";
+  show(); preview();
+}
+function eq(){
+  if(!expr) return;
+  try{
+    var r=evaluate(expr,deg,ans);
+    hist.unshift({e:expr,r:r}); if(hist.length>15) hist.pop();
+    ans=parseFloat(r); justEval=true;
+    $expr.textContent=expr+" =";
+    $res.className=""; $res.textContent=r;
+    $ansL.textContent="Ans = "+fmt(ans);
+    drawHist();
+  }catch(err){
+    $res.className="err"; $res.textContent=(err.message==="Syntax")?"Syntax error":err.message;
+  }
+}
+function drawHist(){
+  $hist.innerHTML="";
+  if(!hist.length){ var li=document.createElement("li"); li.className="empty"; li.style.cssText="cursor:default;border:none"; li.textContent="Your calculations will appear here."; $hist.appendChild(li); return; }
+  hist.forEach(function(h){
+    var li=document.createElement("li");
+    var a=document.createElement("small"); a.textContent=h.e;
+    var b=document.createElement("b"); b.textContent="= "+h.r;
+    li.appendChild(a); li.appendChild(b);
+    li.onclick=function(){ expr=toExpr(h.r); justEval=false; show(); preview(); };
+    $hist.appendChild(li);
+  });
+}
+
+document.getElementById("keys").addEventListener("click",function(ev){
+  var b=ev.target.closest("button"); if(!b) return;
+  var act=b.getAttribute("data-act");
+  if(act==="del") del(); else if(act==="ac") ac(); else if(act==="neg") neg(); else if(act==="eq") eq();
+  else insert(b.getAttribute("data-in"));
+});
+document.getElementById("degB").onclick=function(){deg=true;this.classList.add("on");document.getElementById("radB").classList.remove("on");preview();};
+document.getElementById("radB").onclick=function(){deg=false;this.classList.add("on");document.getElementById("degB").classList.remove("on");preview();};
+document.getElementById("clearHist").onclick=function(){hist=[];drawHist();};
+
+document.addEventListener("keydown",function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  var k=e.key;
+  if(/^[0-9]$/.test(k)||k==="."){ insert(k); e.preventDefault(); }
+  else if(k==="+"){ insert("+"); e.preventDefault(); }
+  else if(k==="-"){ insert("\u2212"); e.preventDefault(); }
+  else if(k==="*"){ insert("\u00d7"); e.preventDefault(); }
+  else if(k==="/"){ insert("\u00f7"); e.preventDefault(); }
+  else if(k==="^"||k==="("||k===")"||k==="!"||k==="%"){ insert(k); e.preventDefault(); }
+  else if(k==="Enter"||k==="="){ eq(); e.preventDefault(); }
+  else if(k==="Backspace"){ del(); e.preventDefault(); }
+  else if(k==="Escape"){ ac(); }
+});
+
+window.__calc={evaluate:evaluate};
+show(); drawHist();
+})();
 </script>
 </body>
 </html>
