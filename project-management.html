@@ -6,6 +6,25 @@
     <title>MBA Project Management | MBA Portal</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+    .dl-row{display:grid;grid-template-columns:34px 1.4fr 1.4fr 1fr 38px;gap:8px;align-items:center;margin-bottom:8px}
+    .dl-head{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#51627a;font-weight:700}
+    .dl-n{font-weight:700;text-align:center}
+    #lecturers input[type=text],#materials input[type=text]{width:100%;box-sizing:border-box;padding:9px 10px;border:1.5px solid #c8d3e3;border-radius:8px;font:14px "Segoe UI",Arial,sans-serif}
+    #lecturers input:focus,#materials input:focus{outline:3px solid rgba(212,175,55,.45);border-color:#d4af37}
+    .dl-btn{display:inline-flex;align-items:center;gap:7px;border:none;border-radius:8px;padding:9px 14px;font:600 13.5px "Segoe UI",Arial,sans-serif;cursor:pointer;text-decoration:none;background:#0b2545;color:#fde9a8}
+    .dl-btn:hover{filter:brightness(1.2)}
+    .dl-btn.gold{background:linear-gradient(#f6d985,#c9972e);color:#2a1a00}
+    .dl-btn.ghost{background:#eef2f8;color:#0b2545}
+    .dl-x{border:none;background:#fde8ec;color:#e11d48;border-radius:8px;height:36px;cursor:pointer;font-size:16px}
+    .dl-file{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#f4f7fb;border:1px solid #dbe4f0;border-left:4px solid #e11d48;border-radius:10px;padding:10px 12px;margin-top:10px}
+    .dl-file b{font-size:14px;overflow-wrap:anywhere}
+    .dl-file small{display:block;color:#51627a;font-size:12px}
+    .dl-acts{display:flex;gap:8px;flex-wrap:wrap}
+    .dl-note{font-size:12.5px;color:#51627a;margin:10px 0 0}
+    .dl-label{display:block;font-size:12px;font-weight:700;color:#51627a;margin:0 0 4px;text-transform:uppercase;letter-spacing:.08em}
+    @media(max-width:720px){.dl-row{grid-template-columns:1fr 38px}.dl-row .dl-n,.dl-head{display:none}.dl-row input{grid-column:1/2}.dl-row .dl-x{grid-column:2/3;grid-row:1/4}}
+    </style>
 </head>
 <body>
 
@@ -50,8 +69,8 @@
             <div class="tabs">
                 <button class="tab-btn active" onclick="openTab('modules')">Course Modules</button>
                 <button class="tab-btn" onclick="openTab('timetable')">Timetable & Calendar</button>
-                <button class="tab-btn" onclick="window.open('https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183', '_blank')">Lecturers</button>
-                <button class="tab-btn" onclick="window.open('https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183', '_blank')">Course Materials (PDF)</button>
+                <button class="tab-btn" onclick="openTab('lecturers')">Lecturers</button>
+                <button class="tab-btn" onclick="openTab('materials')">Course Materials (PDF)</button>
                 <button class="tab-btn" onclick="openTab('links')">Quick Links</button>
             </div>
 
@@ -198,16 +217,139 @@
 
             <div id="lecturers" class="tab-content">
                 <h2>Lecturers</h2>
-                <p>Lecturers and their courses are available on the ULK E-Learning platform.</p>
-                <br>
-                <a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" class="btn" target="_blank"><i class="fas fa-chalkboard-teacher"></i> View Lecturers on E-Learning</a>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Lecturer</th>
+                            <th>Course Module</th>
+                            <th>Started Lecturing</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Dr TURYASINGURA John Bosco</td>
+                            <td>Project Financing and Procurement Management</td>
+                            <td>05/12/2026</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
 
             <div id="materials" class="tab-content">
                 <h2>Course Materials (PDF)</h2>
-                <p>Lecture notes, slides and other course materials are available on the ULK E-Learning platform.</p>
-                <br>
-                <a href="https://elearningv2.ulk.ac.rw/course/index.php?categoryid=1183" class="btn" target="_blank"><i class="fas fa-file-pdf"></i> Open Course Materials on E-Learning</a>
+                <h3>Project Financing and Procurement Management</h3>
+                <div class="dl-file">
+                    <div>
+                        <b>Introduction (Module Description)</b>
+                        <small>PDF &middot; 23 pages</small>
+                    </div>
+                    <div class="dl-acts">
+                        <a class="dl-btn gold" href="pm-introduction.pdf" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> Read only</a>
+                        <a class="dl-btn" href="pm-introduction.pdf" download="pm-introduction.pdf"><i class="fas fa-download"></i> Download</a>
+                    </div>
+                </div>
+                <div class="dl-file">
+                    <div>
+                        <b>Cost and Budget Management in Project Financing</b>
+                        <small>PDF &middot; 13 pages</small>
+                    </div>
+                    <div class="dl-acts">
+                        <a class="dl-btn gold" href="pm-cost-and-budget-management.pdf" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> Read only</a>
+                        <a class="dl-btn" href="pm-cost-and-budget-management.pdf" download="pm-cost-and-budget-management.pdf"><i class="fas fa-download"></i> Download</a>
+                    </div>
+                </div>
+                <div class="dl-file">
+                    <div>
+                        <b>Financial Management Tools and Techniques</b>
+                        <small>PDF &middot; 37 pages</small>
+                    </div>
+                    <div class="dl-acts">
+                        <a class="dl-btn gold" href="pm-financial-management-tools.pdf" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> Read only</a>
+                        <a class="dl-btn" href="pm-financial-management-tools.pdf" download="pm-financial-management-tools.pdf"><i class="fas fa-download"></i> Download</a>
+                    </div>
+                </div>
+                <div class="dl-file">
+                    <div>
+                        <b>Procurement Planning and Strategy</b>
+                        <small>PDF &middot; 22 pages</small>
+                    </div>
+                    <div class="dl-acts">
+                        <a class="dl-btn gold" href="pm-procurement-planning.pdf" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> Read only</a>
+                        <a class="dl-btn" href="pm-procurement-planning.pdf" download="pm-procurement-planning.pdf"><i class="fas fa-download"></i> Download</a>
+                    </div>
+                </div>
+                <div class="dl-file">
+                    <div>
+                        <b>Seller Identification and Bid Conference</b>
+                        <small>PDF &middot; 29 pages</small>
+                    </div>
+                    <div class="dl-acts">
+                        <a class="dl-btn gold" href="pm-seller-identification.pdf" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> Read only</a>
+                        <a class="dl-btn" href="pm-seller-identification.pdf" download="pm-seller-identification.pdf"><i class="fas fa-download"></i> Download</a>
+                    </div>
+                </div>
+                <div class="dl-file">
+                    <div>
+                        <b>Contract Negotiation and Management</b>
+                        <small>PDF &middot; 30 pages</small>
+                    </div>
+                    <div class="dl-acts">
+                        <a class="dl-btn gold" href="pm-contract-negotiation.pdf" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> Read only</a>
+                        <a class="dl-btn" href="pm-contract-negotiation.pdf" download="pm-contract-negotiation.pdf"><i class="fas fa-download"></i> Download</a>
+                    </div>
+                </div>
+                <div class="dl-file">
+                    <div>
+                        <b>Procurement Execution and Contract Management</b>
+                        <small>PDF &middot; 29 pages</small>
+                    </div>
+                    <div class="dl-acts">
+                        <a class="dl-btn gold" href="pm-procurement-execution.pdf" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> Read only</a>
+                        <a class="dl-btn" href="pm-procurement-execution.pdf" download="pm-procurement-execution.pdf"><i class="fas fa-download"></i> Download</a>
+                    </div>
+                </div>
+                <div class="dl-file">
+                    <div>
+                        <b>Risk Management in Project Financing and Procurement</b>
+                        <small>PDF &middot; 31 pages</small>
+                    </div>
+                    <div class="dl-acts">
+                        <a class="dl-btn gold" href="pm-risk-management.pdf" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> Read only</a>
+                        <a class="dl-btn" href="pm-risk-management.pdf" download="pm-risk-management.pdf"><i class="fas fa-download"></i> Download</a>
+                    </div>
+                </div>
+                <div class="dl-file">
+                    <div>
+                        <b>Sustainability and Ethical Considerations in Project Financing and Procurement</b>
+                        <small>PDF &middot; 27 pages</small>
+                    </div>
+                    <div class="dl-acts">
+                        <a class="dl-btn gold" href="pm-sustainability-and-ethics.pdf" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> Read only</a>
+                        <a class="dl-btn" href="pm-sustainability-and-ethics.pdf" download="pm-sustainability-and-ethics.pdf"><i class="fas fa-download"></i> Download</a>
+                    </div>
+                </div>
+                <div class="dl-file">
+                    <div>
+                        <b>Value for Money in Public Project Management</b>
+                        <small>PDF &middot; 23 pages</small>
+                    </div>
+                    <div class="dl-acts">
+                        <a class="dl-btn gold" href="pm-value-for-money.pdf" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> Read only</a>
+                        <a class="dl-btn" href="pm-value-for-money.pdf" download="pm-value-for-money.pdf"><i class="fas fa-download"></i> Download</a>
+                    </div>
+                </div>
+                <div class="dl-file">
+                    <div>
+                        <b>Individual Coursework Assignment (20 marks)</b>
+                        <small>PDF &middot; 1 page</small>
+                    </div>
+                    <div class="dl-acts">
+                        <a class="dl-btn gold" href="pm-individual-coursework.pdf" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> Read only</a>
+                        <a class="dl-btn" href="pm-individual-coursework.pdf" download="pm-individual-coursework.pdf"><i class="fas fa-download"></i> Download</a>
+                    </div>
+                </div>
             </div>
 
             <div id="links" class="tab-content">
