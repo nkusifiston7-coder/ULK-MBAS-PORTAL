@@ -217,9 +217,24 @@
 
             <div id="lecturers" class="tab-content">
                 <h2>Lecturers</h2>
-                <div class="dl-row dl-head"><span>#</span><span>Lecturer</span><span>Course module</span><span>Started lecturing</span><span></span></div>
-                <div id="dlRows"></div>
-                <button type="button" class="dl-btn ghost" id="dlAdd"><i class="fas fa-plus"></i> Add lecturer</button>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Lecturer</th>
+                            <th>Course Module</th>
+                            <th>Started Lecturing</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Dr TWAGIRIMANA Emmanuel</td>
+                            <td>Advanced Corporate Finance</td>
+                            <td>05/12/2026</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
 
             <div id="materials" class="tab-content">
@@ -267,29 +282,14 @@
 
     <script>
     (function(){
-      var KEY="mbaPortalFinance.v2", st=null;
-      var DEF={lecturers:[{name:"Dr TWAGIRIMANA Emmanuel",module:"Advanced Corporate Finance",start:"05/12/2026"}],courseTitle:"Advanced Corporate Finance"};
+      var KEY="mbaPortalFinance.v3", st=null;
+      var DEF={courseTitle:"Advanced Corporate Finance"};
       var FILE={name:"Advanced Corporate Finance Module",url:"materials/finance/Advanced_Corporate_Finance_Module.pdf",file:"Advanced_Corporate_Finance_Module.pdf"};
       try{ st=JSON.parse(localStorage.getItem(KEY)); }catch(e){}
-      if(!st||!st.lecturers) st=JSON.parse(JSON.stringify(DEF));
+      if(!st||st.courseTitle==null) st=JSON.parse(JSON.stringify(DEF));
       function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
       function el(t,c,h){ var e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e; }
       function inp(v,ph,fn){ var i=document.createElement("input"); i.type="text"; i.value=v||""; i.placeholder=ph; i.setAttribute("aria-label",ph); i.addEventListener("input",function(){fn(i.value);save();}); return i; }
-      var rows=document.getElementById("dlRows");
-      function draw(){
-        rows.innerHTML="";
-        st.lecturers.forEach(function(L,i){
-          var r=el("div","dl-row"); r.appendChild(el("span","dl-n",String(i+1)));
-          r.appendChild(inp(L.name,"Lecturer name",function(v){L.name=v;}));
-          r.appendChild(inp(L.module,"Course module",function(v){L.module=v;}));
-          r.appendChild(inp(L.start,"dd/mm/yyyy",function(v){L.start=v;}));
-          var x=el("button","dl-x",'<i class="fas fa-times"></i>'); x.type="button"; x.setAttribute("aria-label","Remove lecturer "+(i+1));
-          x.addEventListener("click",function(){ st.lecturers.splice(i,1); save(); draw(); });
-          r.appendChild(x); rows.appendChild(r);
-        });
-      }
-      draw();
-      document.getElementById("dlAdd").addEventListener("click",function(){ st.lecturers.push({name:"",module:"",start:""}); save(); draw(); });
       var t=document.getElementById("dlTitle"); t.value=st.courseTitle||"";
       t.addEventListener("input",function(){ st.courseTitle=t.value; save(); });
       var list=document.getElementById("dlFiles"), extra=[];
