@@ -239,14 +239,17 @@
 
             <div id="materials" class="tab-content">
                 <h2>Course Materials (PDF)</h2>
-                <label class="dl-label" for="dlTitle">Title of the course</label>
-                <input type="text" id="dlTitle" placeholder="Write the title of the course">
-                <div id="dlFiles"></div>
-                <div style="margin-top:12px">
-                    <button type="button" class="dl-btn gold" id="dlUp"><i class="fas fa-upload"></i> Upload a PDF</button>
-                    <input type="file" id="dlFile" accept="application/pdf,.pdf" style="display:none">
+                <h3>Advanced Corporate Finance</h3>
+                <div class="dl-file">
+                    <div>
+                        <b>Advanced Corporate Finance Module</b>
+                        <small>PDF</small>
+                    </div>
+                    <div class="dl-acts">
+                        <a class="dl-btn gold" href="Advanced_Corporate_Finance_Module.pdf" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> Read only</a>
+                        <a class="dl-btn" href="Advanced_Corporate_Finance_Module.pdf" download="Advanced_Corporate_Finance_Module.pdf"><i class="fas fa-download"></i> Download</a>
+                    </div>
                 </div>
-                <p class="dl-note">Each PDF has two options: <b>Read only</b> opens it in a new tab, <b>Download</b> saves a copy.</p>
             </div>
 
             <div id="links" class="tab-content">
@@ -278,40 +281,6 @@
             document.getElementById(tabName).classList.add('active');
             event.target.classList.add('active');
         }
-    </script>
-
-    <script>
-    (function(){
-      var KEY="mbaPortalFinance.v3", st=null;
-      var DEF={courseTitle:"Advanced Corporate Finance"};
-      var FILE={name:"Advanced Corporate Finance Module",url:"materials/finance/Advanced_Corporate_Finance_Module.pdf",file:"Advanced_Corporate_Finance_Module.pdf"};
-      try{ st=JSON.parse(localStorage.getItem(KEY)); }catch(e){}
-      if(!st||st.courseTitle==null) st=JSON.parse(JSON.stringify(DEF));
-      function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
-      function el(t,c,h){ var e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e; }
-      function inp(v,ph,fn){ var i=document.createElement("input"); i.type="text"; i.value=v||""; i.placeholder=ph; i.setAttribute("aria-label",ph); i.addEventListener("input",function(){fn(i.value);save();}); return i; }
-      var t=document.getElementById("dlTitle"); t.value=st.courseTitle||"";
-      t.addEventListener("input",function(){ st.courseTitle=t.value; save(); });
-      var list=document.getElementById("dlFiles"), extra=[];
-      function frow(f,up){
-        var r=el("div","dl-file"), d=el("div"), b=el("b"); b.textContent=f.name; d.appendChild(b);
-        d.appendChild(el("small",null,"PDF"+(up?" · added in this session":"")));
-        var a=el("div","dl-acts");
-        var rd=el("a","dl-btn gold",'<i class="fas fa-book-open"></i> Read only'); rd.href=f.url; rd.target="_blank"; rd.rel="noopener";
-        var dl=el("a","dl-btn",'<i class="fas fa-download"></i> Download'); dl.href=f.url; dl.setAttribute("download",f.file);
-        a.appendChild(rd); a.appendChild(dl); r.appendChild(d); r.appendChild(a); return r;
-      }
-      function dfiles(){ list.innerHTML=""; list.appendChild(frow(FILE,false)); extra.forEach(function(f){ list.appendChild(frow(f,true)); }); }
-      dfiles();
-      var fi=document.getElementById("dlFile");
-      document.getElementById("dlUp").addEventListener("click",function(){ fi.click(); });
-      fi.addEventListener("change",function(){
-        Array.prototype.forEach.call(fi.files,function(f){
-          if(/\.pdf$/i.test(f.name)||f.type==="application/pdf") extra.push({name:f.name.replace(/\.pdf$/i,""),url:URL.createObjectURL(f),file:f.name});
-        });
-        fi.value=""; dfiles();
-      });
-    })();
     </script>
 </body>
 </html>
