@@ -349,35 +349,122 @@
   })();
 </script>
 
-<!-- ===== CALCULATOR SIDE PANEL (paste just before </body> of index.html) ===== -->
+<!-- ===== FINANCE & FEES + CALCULATOR SIDE PANELS ===== -->
 <style>
-#calcTab{background:linear-gradient(#f6d985,#c9972e);color:#2a1a00;border:none;border-radius:14px 0 0 14px;padding:16px 10px;cursor:pointer;font:700 14px "Segoe UI",Arial,sans-serif;writing-mode:vertical-rl;letter-spacing:1.5px;box-shadow:-3px 4px 14px rgba(0,0,0,.35)}
-#calcTab:hover{filter:brightness(1.08)}
-#calcPanel{position:fixed;top:0;right:0;height:100vh;width:min(410px,100vw);z-index:9999;background:#0b2545;border-left:3px solid #d4af37;box-shadow:-10px 0 30px rgba(0,0,0,.45);transform:translateX(105%);transition:transform .35s ease;display:flex;flex-direction:column}
-#calcPanel.open{transform:translateX(0)}
-#calcPanel .cp-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#071a33;color:#fde9a8;font:700 15px "Segoe UI",Arial,sans-serif}
-#calcPanel .cp-close{background:#e11d48;color:#fff;border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:18px;line-height:1}
+#feesTab,#calcTab{background:linear-gradient(#f6d985,#c9972e);color:#2a1a00;border:none;border-radius:14px 0 0 14px;padding:16px 10px;cursor:pointer;font:700 14px "Segoe UI",Arial,sans-serif;writing-mode:vertical-rl;letter-spacing:1.5px;box-shadow:-3px 4px 14px rgba(0,0,0,.35)}
+#feesTab:hover,#calcTab:hover{filter:brightness(1.08)}
+#feesPanel,#calcPanel{position:fixed;top:0;right:0;height:100vh;width:min(410px,100vw);z-index:9999;background:#0b2545;border-left:3px solid #d4af37;box-shadow:-10px 0 30px rgba(0,0,0,.45);transform:translateX(105%);transition:transform .35s ease;display:flex;flex-direction:column}
+#feesPanel.open,#calcPanel.open{transform:translateX(0)}
+#feesPanel .cp-head,#calcPanel .cp-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#071a33;color:#fde9a8;font:700 15px "Segoe UI",Arial,sans-serif}
+#feesPanel .cp-close,#calcPanel .cp-close{background:#e11d48;color:#fff;border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:18px;line-height:1}
 #calcPanel iframe{flex:1;width:100%;border:0;background:#0b2545}
-@media(prefers-reduced-motion:reduce){#calcPanel{transition:none}}
+#feesPanel .fees-body{flex:1;overflow-y:auto;padding:12px;font-family:"Segoe UI",Arial,sans-serif;color:#fff;line-height:1.45}
+#feesPanel .fees-body h4{margin:14px 0 8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#d4af37}
+#feesPanel .fees-body h4:first-child{margin-top:4px}
+#feesPanel .fee-card{background:#102f57;border-radius:12px;border-left:4px solid #d4af37;padding:12px 14px;margin:0 0 10px}
+#feesPanel .fee-card strong{display:block;font-size:14px;color:#fde9a8;margin-bottom:4px}
+#feesPanel .fee-card p,#feesPanel .fee-card li{margin:0;font-size:13px;color:#e6eefb}
+#feesPanel .fee-card ul{margin:6px 0 0;padding-left:18px}
+#feesPanel .fee-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px}
+#feesPanel .fee-row:last-child{border-bottom:0}
+#feesPanel .fee-row span:last-child{color:#f6d985;font-weight:600;white-space:nowrap}
+#feesPanel .bank{background:#102f57;border-radius:10px;padding:10px 12px;margin:0 0 8px;font-size:12.5px}
+#feesPanel .bank b{color:#fde9a8}
+#feesPanel .warn{background:rgba(225,29,72,.16);border-left:3px solid #e11d48;border-radius:10px;padding:10px 12px;font-size:12.5px;margin-top:10px}
+#feesPanel a.fees-link{display:inline-flex;align-items:center;gap:8px;margin:8px 8px 0 0;padding:10px 14px;border-radius:10px;background:linear-gradient(#f6d985,#c9972e);color:#2a1a00;text-decoration:none;font-weight:700;font-size:13px}
+#feesPanel a.fees-link:hover{filter:brightness(1.07)}
+@media(prefers-reduced-motion:reduce){#feesPanel,#calcPanel{transition:none}}
 </style>
 <div id="rightTabs">
+<button id="feesTab" type="button" aria-label="Open Finance and Fees">&#9670; FINANCE &amp; FEES &#9670;</button>
 <button id="calcTab" type="button" aria-label="Open scientific calculator">&#9670; CALCULATOR &#9670;</button>
 <button id="thTab" class="sidetab r" type="button" aria-label="Open thesis procedure and submission" aria-expanded="false" aria-controls="thPanel">&#9670; THESIS PROCEDURE<br>&amp; SUBMISSION &#9670;</button>
 </div>
+
+<!-- Finance & Fees panel – content embedded directly -->
+<div id="feesPanel" aria-hidden="true">
+  <div class="cp-head"><span>&#9670; Finance &amp; Fees</span><button class="cp-close" id="feesClose" type="button" aria-label="Close Finance and Fees">&times;</button></div>
+  <div class="fees-body">
+    <h4>MBA / Masters Tuition</h4>
+    <div class="fee-card">
+      <strong>Master of Business Administration (MBA)</strong>
+      <div class="fee-row"><span>Duration</span><span>2 years</span></div>
+      <div class="fee-row"><span>Tuition (whole programme)</span><span>1,600,000 RWF</span></div>
+      <div class="fee-row"><span>Application fee</span><span>30,000 RWF</span></div>
+      <p style="margin-top:8px;font-size:12px;color:#cbd8ea;">Same rate for Finance, Accounting and other Masters (weekend – Kigali &amp; Gisenyi).</p>
+    </div>
+
+    <h4>Other Fees</h4>
+    <div class="fee-card">
+      <div class="fee-row"><span>Registration (student card + insurance)</span><span>40,000 RWF</span></div>
+      <div class="fee-row"><span>Retake fee</span><span>50,000 RWF</span></div>
+      <div class="fee-row"><span>Supplementary exam</span><span>30,000 RWF</span></div>
+      <div class="fee-row"><span>Degree / Transcript (duplicate)</span><span>40,000 RWF</span></div>
+      <div class="fee-row"><span>Supervision, Degree &amp; Gown</span><span>230,000 RWF</span></div>
+    </div>
+
+    <h4>Payment Rules</h4>
+    <div class="fee-card">
+      <ul>
+        <li>Fees for each trimester are payable in advance (at the start of the trimester).</li>
+        <li>Compulsory payment by the beginning of the second month of the trimester.</li>
+        <li><b>Installments</b> may be negotiated with the <b>Administrative &amp; Financial Director (DAF)</b>. A written promise is required and must be respected.</li>
+        <li>Cheques are <b>not</b> accepted. Only bank deposit slips are accepted.</li>
+      </ul>
+    </div>
+
+    <h4>Official Bank Accounts (Kigali)</h4>
+    <div class="bank"><b>Equity Bank</b><br>4012211287137<br>Kigali Independent University ULK Ltd</div>
+    <div class="bank"><b>Bank of Kigali (BK)</b><br>00040-00201556-23<br>Kigali Independent University ULK Ltd</div>
+    <div class="bank"><b>I&amp;M Bank</b><br>20014031001<br>Kigali Independent University ULK Ltd</div>
+
+    <div class="warn"><b>Important:</b> Never pay into personal accounts or through agents. Always use the official university accounts and keep your deposit slip.</div>
+
+    <h4>Useful Links</h4>
+    <a class="fees-link" href="https://ulk.ac.rw/tuitions-fees/" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Official ULK Tuitions &amp; Fees</a>
+    <a class="fees-link" href="https://www.ulk.ac.rw" target="_blank" rel="noopener noreferrer"><i class="fas fa-university"></i> ULK Website</a>
+
+    <p style="margin-top:16px;font-size:12px;color:#cbd8ea;"><i class="fas fa-phone"></i> +250 788 304 086 &nbsp;·&nbsp; <i class="fas fa-envelope"></i> info@ulk.ac.rw</p>
+    <p style="font-size:11px;color:#8a9bb5;margin-top:6px;">Figures based on published ULK fee structures. Always confirm the latest PDF on the official website.</p>
+  </div>
+</div>
+
 <div id="calcPanel" aria-hidden="true">
   <div class="cp-head"><span>&#9670; Scientific Calculator</span><button class="cp-close" id="calcClose" type="button" aria-label="Close calculator">&times;</button></div>
   <iframe id="calcFrame" title="Scientific calculator"></iframe>
 </div>
 <script>
 (function(){
+  // Finance & Fees panel (content embedded – no iframe)
+  var fTab=document.getElementById("feesTab"),fPanel=document.getElementById("feesPanel"),fX=document.getElementById("feesClose");
+  function openFees(){
+    var cp=document.getElementById("calcPanel"); if(cp&&cp.classList.contains("open")) document.getElementById("calcClose").click();
+    var tp=document.getElementById("thPanel"); if(tp&&tp.classList.contains("open")){ var tc=tp.querySelector(".gm-close"); if(tc) tc.click(); }
+    fPanel.classList.add("open"); fPanel.setAttribute("aria-hidden","false"); fTab.style.display="none";
+  }
+  function closeFees(){ fPanel.classList.remove("open"); fPanel.setAttribute("aria-hidden","true"); fTab.style.display=""; }
+  fTab.addEventListener("click",openFees); fX.addEventListener("click",closeFees);
+
+  // Calculator panel
   var tab=document.getElementById("calcTab"),panel=document.getElementById("calcPanel"),frame=document.getElementById("calcFrame"),x=document.getElementById("calcClose");
-  function openP(){ if(!frame.getAttribute("src")) frame.setAttribute("src","calculator.html?embed=1"); panel.classList.add("open"); panel.setAttribute("aria-hidden","false"); tab.style.display="none"; }
+  function openP(){
+    var fp=document.getElementById("feesPanel"); if(fp&&fp.classList.contains("open")) document.getElementById("feesClose").click();
+    var tp=document.getElementById("thPanel"); if(tp&&tp.classList.contains("open")){ var tc=tp.querySelector(".gm-close"); if(tc) tc.click(); }
+    if(!frame.getAttribute("src")) frame.setAttribute("src","calculator.html?embed=1");
+    panel.classList.add("open"); panel.setAttribute("aria-hidden","false"); tab.style.display="none";
+  }
   function closeP(){ panel.classList.remove("open"); panel.setAttribute("aria-hidden","true"); tab.style.display=""; }
   tab.addEventListener("click",openP); x.addEventListener("click",closeP);
-  document.addEventListener("keydown",function(e){ if(e.key==="Escape" && panel.classList.contains("open") && document.activeElement===document.body) closeP(); });
+
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape" && document.activeElement===document.body){
+      if(fPanel.classList.contains("open")) closeFees();
+      else if(panel.classList.contains("open")) closeP();
+    }
+  });
 })();
 </script>
-<!-- ===== END CALCULATOR SIDE PANEL ===== -->
+<!-- ===== END FINANCE & FEES + CALCULATOR SIDE PANELS ===== -->
 
 <!-- ===== LEFT SIDE PANELS: LEARNING GAMES + SCHOLARSHIPS (pair with the calculator on the right) ===== -->
 <style>
@@ -579,6 +666,8 @@
   tab.addEventListener("click",function(){
     var cp=document.getElementById("calcPanel");
     if(cp&&cp.classList.contains("open")) document.getElementById("calcClose").click();
+    var fp=document.getElementById("feesPanel");
+    if(fp&&fp.classList.contains("open")) document.getElementById("feesClose").click();
     show(true); wrap.style.display="none"; panel.querySelector(".gm-close").focus();
   });
   panel.querySelector(".gm-close").addEventListener("click",function(){ show(false); wrap.style.display=""; tab.focus(); });
