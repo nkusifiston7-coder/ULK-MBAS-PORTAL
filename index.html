@@ -54,6 +54,96 @@
 </div>
 </section>
 
+<!-- ===== TV-STYLE PLATFORM GUIDE (visible to everyone on home) ===== -->
+<style>
+.tv-guide{background:linear-gradient(165deg,#071a33 0%,#0b2545 55%,#0a1f3a 100%);padding:48px 0 56px;position:relative;overflow:hidden}
+.tv-guide::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(212,175,55,.18),transparent 70%);pointer-events:none}
+.tv-guide .container{position:relative;z-index:1}
+.tv-guide .tv-label{display:inline-flex;align-items:center;gap:8px;background:rgba(212,175,55,.15);border:1px solid rgba(212,175,55,.35);color:#fde9a8;font:700 12px/1 "Segoe UI",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:14px}
+.tv-guide h2{color:#fff;font-size:clamp(1.6rem,3.5vw,2.15rem);margin:0 0 8px;font-weight:800}
+.tv-guide .tv-sub{color:#a8bdd4;font-size:1.05rem;margin:0 0 28px;max-width:640px;line-height:1.5}
+.tv-frame{background:#020b18;border:3px solid #d4af37;border-radius:18px;box-shadow:0 25px 60px -15px rgba(0,0,0,.55),0 0 0 1px rgba(212,175,55,.2);overflow:hidden}
+.tv-screen{background:linear-gradient(180deg,#0d2a4a,#071a33);padding:22px 20px 18px}
+.tv-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding:0 4px}
+.tv-bar .live{display:flex;align-items:center;gap:8px;color:#f6d985;font:700 13px "Segoe UI",Arial,sans-serif}
+.tv-bar .live i{color:#e11d48;animation:tvblink 1.4s infinite}
+@keyframes tvblink{0%,100%{opacity:1}50%{opacity:.35}}
+.tv-bar .tv-title{color:#cbd8ea;font-size:13px}
+.tv-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tv-step{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px 14px;transition:transform .2s,background .2s,border-color .2s}
+.tv-step:hover{background:rgba(212,175,55,.1);border-color:rgba(212,175,55,.4);transform:translateY(-3px)}
+.tv-step .num{width:28px;height:28px;border-radius:50%;background:linear-gradient(#f6d985,#c9972e);color:#2a1a00;font:800 13px/28px "Segoe UI",Arial,sans-serif;text-align:center;margin-bottom:10px}
+.tv-step h3{color:#fde9a8;font-size:14.5px;margin:0 0 6px;font-weight:700}
+.tv-step p{color:#b8c9dc;font-size:12.5px;line-height:1.45;margin:0}
+.tv-step .hint{display:inline-block;margin-top:8px;font-size:11.5px;color:#6ee7b7;font-weight:600}
+.tv-footer{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px;background:#040e1c;border-top:1px solid rgba(212,175,55,.25)}
+.tv-footer p{margin:0;color:#8aa0b8;font-size:12.5px}
+.tv-footer .tv-cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(#f6d985,#c9972e);color:#2a1a00;font:700 13px "Segoe UI",Arial,sans-serif;padding:10px 16px;border-radius:10px;text-decoration:none}
+.tv-footer .tv-cta:hover{filter:brightness(1.08)}
+@media(max-width:600px){.tv-guide{padding:36px 0 42px}.tv-screen{padding:16px 12px}.tv-steps{grid-template-columns:1fr 1fr;gap:10px}}
+@media(max-width:400px){.tv-steps{grid-template-columns:1fr}}
+</style>
+
+<section class="tv-guide" id="platform-guide" aria-label="How to use the MBA Portal">
+  <div class="container">
+    <div class="tv-label"><i class="fas fa-tv"></i> Live Student Guide</div>
+    <h2>How to use this portal — simple &amp; fast</h2>
+    <p class="tv-sub">Everything you need for your MBA is here. Follow these 6 steps and you’ll never get lost.</p>
+
+    <div class="tv-frame">
+      <div class="tv-screen">
+        <div class="tv-bar">
+          <div class="live"><i class="fas fa-circle"></i> LIVE GUIDE</div>
+          <div class="tv-title">ULK MBA Specialisations Portal</div>
+        </div>
+        <div class="tv-steps">
+          <div class="tv-step">
+            <div class="num">1</div>
+            <h3>Pick your specialisation</h3>
+            <p>Scroll to the six cards (Finance, Project Management, HRM, Procurement, Accounting, Marketing) and open yours.</p>
+            <span class="hint">↓ Departments section</span>
+          </div>
+          <div class="tv-step">
+            <div class="num">2</div>
+            <h3>Pay fees with MTN MoMo</h3>
+            <p>Open the gold tab on the right: <b>FINANCE &amp; FEES</b>. Use School Gear + your reg number (ULK-2025…).</p>
+            <span class="hint">→ Right side tab</span>
+          </div>
+          <div class="tv-step">
+            <div class="num">3</div>
+            <h3>Get payment proof</h3>
+            <p>Already paid? Inside Finance &amp; Fees click the green button to download your School Gear proof.</p>
+            <span class="hint">→ Finance &amp; Fees panel</span>
+          </div>
+          <div class="tv-step">
+            <div class="num">4</div>
+            <h3>Use the tools</h3>
+            <p>Calculator for quick math. Thesis Procedure for structure &amp; submission. Both on the right edge.</p>
+            <span class="hint">→ Right side tabs</span>
+          </div>
+          <div class="tv-step">
+            <div class="num">5</div>
+            <h3>Learn, fund &amp; work</h3>
+            <p>Left side: Learning Games, Scholarships, Trusted Jobs. Practice modules and find opportunities.</p>
+            <span class="hint">← Left side tabs</span>
+          </div>
+          <div class="tv-step">
+            <div class="num">6</div>
+            <h3>Watch free tutorials</h3>
+            <p>Click the <b>Tutorial</b> card in Quick Access for video courses in every specialisation.</p>
+            <span class="hint">↑ Quick Access</span>
+          </div>
+        </div>
+      </div>
+      <div class="tv-footer">
+        <p><i class="fas fa-heart" style="color:#e11d48"></i> Made for ULK MBA students — keep this page bookmarked.</p>
+        <a class="tv-cta" href="#departments"><i class="fas fa-compass"></i> Start exploring now</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== END TV-STYLE PLATFORM GUIDE ===== -->
+
 <section class="quick-links">
 
 <!-- ===== ANIMATED SCENE: Rwandan mountain gorilla + six specialisations ===== -->
